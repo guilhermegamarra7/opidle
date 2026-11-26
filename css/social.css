@@ -1,0 +1,1450 @@
+#modalCorreio [hidden] {
+  display: none !important;
+}
+#modalCorreio .mail-janela {
+  width: min(860px, calc(100vw - 48px));
+  height: min(595px, calc(100vh - 44px));
+  max-width: none;
+  max-height: calc(100vh - 44px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+#modalCorreio .mail-cabecalho {
+  position: relative;
+  z-index: 4;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+#modalCorreio #mailTitulo {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #2b1b0b;
+}
+#modalCorreio .mail-cabecalho .mail-resumo-pill {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(246, 234, 208, .94);
+  border: 1.5px solid #5a3a28;
+  color: #3b2616;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#modalCorreio .mail-cabecalho .mail-resumo-pill b {
+  color: #9a5a10;
+}
+
+#modalCorreio .mail-toast,
+#modalAmigos .amg-toast,
+#modalGuilda .gld-toast {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  max-width: min(520px, calc(100% - 48px));
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 2px solid #5a3a28;
+  font-family: 'Barlow Semi Condensed', 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(20, 10, 4, .4);
+  pointer-events: none;
+}
+#modalCorreio .mail-toast.bom,
+#modalAmigos .amg-toast.bom,
+#modalGuilda .gld-toast.bom {
+  background: #dff0d8;
+  border-color: #166534;
+  color: #144d28;
+}
+#modalCorreio .mail-toast.destaque,
+#modalAmigos .amg-toast.destaque,
+#modalGuilda .gld-toast.destaque {
+  background: #fbe6a6;
+  border-color: #9a5a10;
+  color: #5a3106;
+}
+#modalCorreio .mail-toast.ruim,
+#modalAmigos .amg-toast.ruim,
+#modalGuilda .gld-toast.ruim {
+  background: #f8dddd;
+  border-color: #9c2218;
+  color: #7d1710;
+}
+
+#modalCorreio .mail-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #2b1b0b;
+  font-family: 'Barlow Semi Condensed', 'Segoe UI', system-ui, sans-serif;
+}
+
+#modalCorreio .mail-topo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 246, 222, .74);
+  border: 2px solid rgba(90, 58, 40, .54);
+}
+#modalCorreio .mail-topo-esq {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+#modalCorreio .mail-mascote {
+  width: 50px;
+  height: 50px;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 2px solid #5a3a28;
+  box-shadow: inset 0 0 0 1.5px #d9a441;
+  background: radial-gradient(circle at 50% 35%, #fff9e8, #e8d2a0);
+  flex: none;
+}
+#modalCorreio .mail-mascote > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#modalCorreio .mail-topo-txt h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #2b1b0b;
+  letter-spacing: .02em;
+}
+#modalCorreio .mail-topo-txt p {
+  margin: 1px 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #6b4a2e;
+}
+
+#modalCorreio .mail-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 12px;
+}
+#modalCorreio .mail-lista {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-right: 3px;
+  scrollbar-color: #a0805a transparent;
+}
+#modalCorreio .mail-lista::-webkit-scrollbar,
+#modalCorreio .mail-texto-wrap::-webkit-scrollbar {
+  width: 6px;
+}
+#modalCorreio .mail-lista::-webkit-scrollbar-thumb,
+#modalCorreio .mail-texto-wrap::-webkit-scrollbar-thumb {
+  background: #a0805a;
+  border-radius: 999px;
+}
+
+#modalCorreio .mail-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 2px solid rgba(90, 58, 40, .50);
+  background: rgba(255, 250, 236, .84);
+  color: #2b1b0b;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+#modalCorreio .mail-card.lida:not(.sel) {
+  background: rgba(246, 234, 208, .58);
+}
+#modalCorreio .mail-card:hover {
+  background: #fff4d6;
+  border-color: #9a5a10;
+}
+#modalCorreio .mail-card.sel {
+  background: #fbe6a6;
+  border-color: #9a5a10;
+  box-shadow: inset 0 0 0 1px rgba(154, 90, 16, .35);
+}
+#modalCorreio .mail-card:focus-visible {
+  outline: 2px solid #9a5a10;
+  outline-offset: 2px;
+}
+#modalCorreio .mail-env-ico {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #f6ead0;
+  border: 1.5px solid #8a5a32;
+  color: #5a3a28;
+  flex: none;
+}
+#modalCorreio .mail-card-txt {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+#modalCorreio .mail-card-txt b {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #2b1b0b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#modalCorreio .mail-card-txt small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6b4a2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#modalCorreio .mail-pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d97706;
+  border: 1.5px solid #3b2616;
+  flex: none;
+}
+#modalCorreio .mail-pip.premio {
+  background: #dc2626;
+}
+
+#modalCorreio .mail-leitura {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(255, 250, 236, .88);
+  border: 2px solid rgba(90, 58, 40, .58);
+}
+#modalCorreio .mail-leitura.vazia {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #6b4a2e;
+}
+#modalCorreio .mail-meta {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: #6b4a2e;
+}
+#modalCorreio .mail-meta b {
+  color: #3b2616;
+}
+#modalCorreio .mail-status {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  border: 1.5px solid #5a3a28;
+}
+#modalCorreio .mail-status.pendente {
+  background: #fbe6a6;
+  border-color: #9a5a10;
+  color: #5a3106;
+}
+#modalCorreio .mail-status.coletado {
+  background: #dff0d8;
+  border-color: #166534;
+  color: #166534;
+}
+#modalCorreio .mail-status.lida {
+  background: #f6ead0;
+  border-color: #8a6a4a;
+  color: #5a3a28;
+}
+#modalCorreio .mail-assunto {
+  margin: 0;
+  flex: none;
+  font-size: 1.24rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #2b1b0b;
+}
+#modalCorreio .mail-texto-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #a0805a transparent;
+}
+#modalCorreio .mail-texto {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #3b2616;
+}
+#modalCorreio .mail-assinatura {
+  margin: 12px 0 0;
+  text-align: right;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  color: #6b4a2e;
+}
+#modalCorreio .mail-divisor {
+  width: 100%;
+  border: 0;
+  border-top: 1.5px dashed #b59d7a;
+  margin: 2px 0;
+  flex: none;
+}
+
+#modalCorreio .mail-anexos {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#modalCorreio .mail-kicker {
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #6b4a2e;
+}
+#modalCorreio .mail-anexos-grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#modalCorreio .mail-anexo-slot {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  padding: 7px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  background: url('../assets/ui/ui_pg_slot.png') 0 0 / 100% 100% no-repeat;
+}
+#modalCorreio .mail-anexo-slot.coletado {
+  opacity: .74;
+}
+#modalCorreio .mail-anexo-slot img,
+#modalCorreio .mail-anexo-slot svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#modalCorreio .mail-anexo-qtd {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: #2b1b10;
+  border: 1px solid #d9a441;
+  color: #ffe27a;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+#modalCorreio .mail-anexo-ok {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #166534;
+  border: 1.5px solid #fff7e2;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+#modalCorreio .mail-rodape {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1.5px solid rgba(90, 58, 40, .25);
+}
+#modalCorreio .mail-rodape-dir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+#modalCorreio .mail-btn-ouro,
+#modalCorreio .mail-btn-mad,
+#modalCorreio .mail-btn-perigo,
+#modalCorreio .mail-btn-coletado {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid #5a3a28;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+#modalCorreio .mail-btn-ouro {
+  background: linear-gradient(180deg, #f6d36a, #d99a2b);
+  color: #2b1b0b;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 225, .65);
+}
+#modalCorreio .mail-btn-ouro:hover:not(:disabled) {
+  filter: brightness(1.06);
+  border-color: #2b1b0b;
+}
+#modalCorreio .mail-btn-mad {
+  background: #f6ead0;
+  color: #3b2616;
+}
+#modalCorreio .mail-btn-mad:hover:not(:disabled) {
+  background: #fff4d6;
+  border-color: #9a5a10;
+}
+#modalCorreio .mail-btn-perigo {
+  background: rgba(255, 246, 222, .9);
+  border-color: #9c2218;
+  color: #8b1e16;
+}
+#modalCorreio .mail-btn-perigo:hover:not(:disabled) {
+  background: #fbe4e2;
+}
+#modalCorreio .mail-btn-perigo.confirmar,
+#modalCorreio .mail-btn-mad.confirmar {
+  background: #9c2218;
+  border-color: #5c110c;
+  color: #fff6de;
+}
+#modalCorreio .mail-btn-coletado {
+  background: #dff0d8;
+  border-color: #166534;
+  color: #166534;
+  cursor: default;
+}
+#modalCorreio :is(.mail-btn-ouro, .mail-btn-mad, .mail-btn-perigo):disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+#modalCorreio .mail-vazio {
+  padding: 20px 12px;
+  text-align: center;
+  border-radius: 10px;
+  background: rgba(255, 246, 222, .52);
+  border: 1.5px dashed #b59d7a;
+  color: #6b4a2e;
+}
+
+#modalAmigos [hidden] {
+  display: none !important;
+}
+#modalAmigos .amg-janela {
+  width: min(560px, calc(100vw - 40px));
+  height: min(620px, calc(100vh - 44px));
+  max-width: none;
+  max-height: calc(100vh - 44px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+#modalAmigos .amg-cabecalho {
+  position: relative;
+  z-index: 4;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+#modalAmigos #amgTitulo {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #2b1b0b;
+}
+#modalAmigos .amg-cabecalho .amg-codigo-pill {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 10px;
+  border-radius: 999px;
+  background: rgba(246, 234, 208, .94);
+  border: 1.5px solid #5a3a28;
+  color: #5a3a28;
+  font-size: 0.80rem;
+  font-weight: 700;
+}
+#modalAmigos .amg-cabecalho .amg-codigo-pill b {
+  color: #2b1b0b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 1px;
+}
+#modalAmigos .amg-copiar-btn {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1.5px solid #5a3a28;
+  background: linear-gradient(180deg, #f6d36a, #d99a2b);
+  color: #2b1b0b;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+#modalAmigos .amg-copiar-btn:hover {
+  filter: brightness(1.06);
+}
+#modalAmigos .visually-hidden,
+#modalGuilda .visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+#modalAmigos .amg-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #2b1b0b;
+  font-family: 'Barlow Semi Condensed', 'Segoe UI', system-ui, sans-serif;
+}
+
+#modalAmigos .amg-abas {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#modalAmigos .amg-aba {
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 2px solid #5a3a28;
+  background: #f6ead0;
+  color: #3b2616;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+#modalAmigos .amg-aba:hover {
+  background: #fff4d6;
+  border-color: #9a5a10;
+}
+#modalAmigos .amg-aba.ativa {
+  background: linear-gradient(180deg, #f6d36a, #d99a2b);
+  border-color: #2b1b0b;
+  color: #2b1b0b;
+}
+#modalAmigos .amg-dica {
+  margin: 0;
+  flex: none;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #5a3a28;
+}
+
+#modalAmigos .amg-form {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#modalAmigos .amg-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid #5a3a28;
+  background: #fff9ea;
+  color: #2b1b0b;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+#modalAmigos .amg-input::placeholder {
+  color: #8a6a4a;
+}
+#modalAmigos .amg-input:focus-visible {
+  outline: 2px solid #9a5a10;
+  outline-offset: 2px;
+}
+#modalAmigos .amg-btn-ouro {
+  flex: none;
+  min-height: 38px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 2px solid #5a3a28;
+  background: linear-gradient(180deg, #f6d36a, #d99a2b);
+  color: #2b1b0b;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#modalAmigos .amg-btn-ouro:hover {
+  filter: brightness(1.06);
+  border-color: #2b1b0b;
+}
+#modalAmigos .amg-btn-mad {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid #5a3a28;
+  background: #f6ead0;
+  color: #3b2616;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+#modalAmigos .amg-btn-mad:hover {
+  background: #fbe6a6;
+}
+#modalAmigos .amg-btn-ico {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #5a3a28;
+  background: #f6ead0;
+  color: #3b2616;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+#modalAmigos .amg-btn-ico:hover {
+  background: #fff4d6;
+  border-color: #9a5a10;
+}
+
+#modalAmigos .amg-sec-topo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: .05em;
+  color: #3b2616;
+}
+#modalAmigos .amg-qtd-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #3b2616;
+  color: #ffe27a;
+  font-size: 0.74rem;
+}
+#modalAmigos .amg-linha {
+  flex: 1 1 auto;
+  height: 1.5px;
+  background: rgba(90, 58, 40, .30);
+}
+
+#modalAmigos .amg-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0 3px 0 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-color: #a0805a transparent;
+}
+#modalAmigos .amg-lista::-webkit-scrollbar {
+  width: 6px;
+}
+#modalAmigos .amg-lista::-webkit-scrollbar-thumb {
+  background: #a0805a;
+  border-radius: 999px;
+}
+#modalAmigos .amg-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(255, 250, 236, .86);
+  border: 2px solid rgba(90, 58, 40, .54);
+}
+#modalAmigos .amg-avatar {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: url('../assets/ui/ui_pg_slot.png') 0 0 / 100% 100% no-repeat;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #2b1b0b;
+}
+#modalAmigos .amg-status-dot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #8c7d6b;
+  border: 2px solid #fff7e2;
+}
+#modalAmigos .amg-status-dot.online {
+  background: #22a055;
+}
+#modalAmigos .amg-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+#modalAmigos .amg-info b {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #2b1b0b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#modalAmigos .amg-info small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6b4a2e;
+}
+#modalAmigos .amg-acoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+#modalAmigos .amg-act-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1.5px solid #5a3a28;
+  background: #f6ead0;
+  color: #3b2616;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 900;
+}
+#modalAmigos .amg-act-btn:hover {
+  background: #fbe6a6;
+  border-color: #9a5a10;
+}
+#modalAmigos .amg-act-btn svg,
+#modalAmigos .amg-btn-ico svg {
+  pointer-events: none;
+}
+#modalAmigos .amg-act-btn.perigo {
+  border-color: #9c2218;
+  color: #8b1e16;
+  background: rgba(255, 246, 222, .9);
+}
+#modalAmigos .amg-act-btn.perigo:hover {
+  background: #fbe4e2;
+}
+#modalAmigos .amg-act-btn.perigo.confirmar {
+  width: auto;
+  padding: 0 9px;
+  font-size: 0.76rem;
+  background: #9c2218;
+  border-color: #5c110c;
+  color: #fff6de;
+}
+#modalAmigos .amg-vazio {
+  padding: 18px 12px;
+  text-align: center;
+  border-radius: 10px;
+  background: rgba(255, 246, 222, .52);
+  border: 1.5px dashed #b59d7a;
+  color: #6b4a2e;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#modalAmigos .amg-vazio b {
+  color: #2b1b0b;
+}
+#modalAmigos .amg-nota {
+  margin: 0;
+  flex: none;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #6b4a2e;
+}
+
+@media (max-width: 700px) {
+  #modalCorreio .mail-corpo {
+    overflow-y: auto;
+  }
+  #modalCorreio .mail-grid {
+    grid-template-columns: 1fr;
+  }
+  #modalCorreio .mail-lista {
+    max-height: 185px;
+  }
+}
+
+#modalGuilda [hidden] {
+  display: none !important;
+}
+#modalGuilda .gld-janela {
+  width: min(920px, calc(100vw - 48px));
+  height: min(645px, calc(100vh - 36px));
+  max-width: none;
+  max-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+#modalGuilda .gld-cabecalho {
+  position: relative;
+  z-index: 4;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+#modalGuilda #gldTitulo {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #2b1b0b;
+}
+#modalGuilda .gld-cab-pills {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#modalGuilda .gld-status-pill {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(246, 234, 208, .94);
+  border: 1.5px solid #5a3a28;
+  color: #3b2616;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#modalGuilda .gld-status-pill b {
+  color: #9a5a10;
+}
+#modalGuilda .gld-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #2b1b0b;
+  font-family: 'Barlow Semi Condensed', 'Segoe UI', system-ui, sans-serif;
+}
+
+#modalGuilda .gld-banner {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: rgba(255, 246, 222, .76);
+  border: 2px solid rgba(90, 58, 40, .54);
+}
+#modalGuilda .gld-banner h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #2b1b0b;
+}
+#modalGuilda .gld-banner p {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: #5a3a28;
+}
+
+#modalGuilda .gld-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+  gap: 12px;
+}
+#modalGuilda .gld-painel {
+  min-width: 0;
+  min-height: 0;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(255, 250, 236, .84);
+  border: 2px solid rgba(90, 58, 40, .56);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#modalGuilda .gld-sec-topo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#modalGuilda .gld-sec-topo h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #2b1b0b;
+}
+#modalGuilda .gld-filtros {
+  display: flex;
+  gap: 5px;
+}
+#modalGuilda .gld-pill-btn {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #5a3a28;
+  background: #f6ead0;
+  color: #3b2616;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+#modalGuilda .gld-pill-btn:hover {
+  background: #fff4d6;
+  border-color: #9a5a10;
+}
+#modalGuilda .gld-pill-btn.ativo {
+  background: linear-gradient(180deg, #f6d36a, #d99a2b);
+  border-color: #2b1b0b;
+  color: #2b1b0b;
+}
+
+#modalGuilda .gld-search {
+  flex: none;
+  display: block;
+}
+#modalGuilda .gld-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 2px solid #5a3a28;
+  background: #fff9ea;
+  color: #2b1b0b;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+#modalGuilda .gld-input::placeholder {
+  color: #8a6a4a;
+  font-weight: 500;
+}
+#modalGuilda .gld-input:focus-visible,
+#modalGuilda .gld-textarea:focus-visible {
+  outline: 2px solid #9a5a10;
+  outline-offset: 2px;
+}
+#modalGuilda .gld-tabela-cab {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 98px;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #6b4426;
+  color: #fff6de;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  align-items: center;
+}
+#modalGuilda .gld-cab-c {
+  text-align: center;
+}
+#modalGuilda .gld-dir-lista,
+#modalGuilda .gld-membros-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0 3px 0 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scrollbar-color: #a0805a transparent;
+}
+#modalGuilda .gld-dir-lista::-webkit-scrollbar,
+#modalGuilda .gld-membros-lista::-webkit-scrollbar {
+  width: 6px;
+}
+#modalGuilda .gld-dir-lista::-webkit-scrollbar-thumb,
+#modalGuilda .gld-membros-lista::-webkit-scrollbar-thumb {
+  background: #a0805a;
+  border-radius: 999px;
+}
+#modalGuilda .gld-dir-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 98px;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(246, 234, 208, .55);
+  border: 1.5px solid rgba(90, 58, 40, .42);
+  font-size: 0.84rem;
+}
+#modalGuilda .gld-dir-ident {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+#modalGuilda .gld-dir-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#modalGuilda .gld-dir-nome {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+#modalGuilda .gld-dir-nome b {
+  font-size: 0.90rem;
+  font-weight: 800;
+  color: #2b1b0b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#modalGuilda .gld-dir-txt small {
+  font-size: 0.74rem;
+  color: #6b4a2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#modalGuilda .gld-cel-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+#modalGuilda .gld-cel-meta b {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #2b1b0b;
+}
+#modalGuilda .gld-cel-meta small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7c4714;
+}
+
+#modalGuilda .gld-emblema {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--gld-cor, #2b1b10);
+  border: 2px solid #5a3a28;
+  box-shadow: inset 0 0 0 1.5px #d9a441;
+  color: #fff6de;
+  flex: none;
+  overflow: hidden;
+}
+#modalGuilda .gld-emblema.sm {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+}
+#modalGuilda .gld-emblema.md {
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+}
+#modalGuilda .gld-emblema.lg {
+  width: 54px;
+  height: 54px;
+  font-size: 28px;
+}
+#modalGuilda .gld-emblema > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#modalGuilda .gld-tag-pill {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #2b1b10;
+  border: 1px solid #d9a441;
+  color: #ffe27a;
+  font-size: 0.70rem;
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+#modalGuilda .gld-form {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#modalGuilda .gld-reqs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#modalGuilda .gld-req-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(246, 234, 208, .78);
+  border: 1.5px solid rgba(90, 58, 40, .45);
+  font-size: 0.80rem;
+  font-weight: 700;
+  color: #3b2616;
+}
+#modalGuilda .gld-req-ok {
+  color: #166534;
+  font-weight: 800;
+}
+#modalGuilda .gld-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#modalGuilda .gld-campo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #5a3a28;
+}
+#modalGuilda .gld-tag-linha {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+#modalGuilda .gld-tag-col {
+  flex: 1 1 auto;
+}
+#modalGuilda .gld-tag-input {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: 900;
+}
+#modalGuilda .gld-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: #6b4a2e;
+}
+#modalGuilda .gld-icones-grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+#modalGuilda .gld-icone-btn {
+  height: 44px;
+  padding: 4px;
+  border-radius: 9px;
+  border: 2px solid rgba(90, 58, 40, .5);
+  background: #f6ead0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+#modalGuilda .gld-icone-btn:hover {
+  background: #fff4d6;
+  border-color: #9a5a10;
+}
+#modalGuilda .gld-icone-btn.sel {
+  background: #fbe6a6;
+  border-color: #9a5a10;
+  box-shadow: inset 0 0 0 1px rgba(154, 90, 16, .45);
+}
+#modalGuilda .gld-icone-dica {
+  font-size: 0.75rem;
+  color: #6b4a2e;
+}
+#modalGuilda .gld-erro {
+  margin: 0;
+  font-size: 0.80rem;
+  font-weight: 800;
+  color: #9c2218;
+}
+#modalGuilda .gld-btn-ouro,
+#modalGuilda .gld-btn-mad,
+#modalGuilda .gld-btn-verde,
+#modalGuilda .gld-btn-perigo {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid #5a3a28;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+#modalGuilda .gld-btn-ouro {
+  background: linear-gradient(180deg, #f6d36a, #d99a2b);
+  color: #2b1b0b;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 225, .65);
+}
+#modalGuilda .gld-btn-ouro:hover:not(:disabled) {
+  filter: brightness(1.06);
+  border-color: #2b1b0b;
+}
+#modalGuilda .gld-btn-verde {
+  background: linear-gradient(180deg, #5cc27a, #2f9a54);
+  border-color: #166534;
+  color: #ffffff;
+  font-size: 0.76rem;
+  padding: 4px 10px;
+}
+#modalGuilda .gld-btn-verde.enviado {
+  background: #dff0d8;
+  border-color: #166534;
+  color: #166534;
+  cursor: default;
+}
+#modalGuilda .gld-btn-mad {
+  background: #f6ead0;
+  color: #3b2616;
+}
+#modalGuilda .gld-btn-perigo {
+  background: rgba(255, 246, 222, .9);
+  border-color: #9c2218;
+  color: #8b1e16;
+}
+#modalGuilda .gld-btn-perigo.confirmar {
+  background: #9c2218;
+  border-color: #5c110c;
+  color: #fff6de;
+}
+#modalGuilda .gld-btn-fundar {
+  width: 100%;
+  margin-top: auto;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+}
+#modalGuilda .gld-rodape-nota {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #6b4a2e;
+  text-align: center;
+}
+
+#modalGuilda .gld-ativa-topo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: rgba(255, 246, 222, .78);
+  border: 2px solid rgba(90, 58, 40, .54);
+}
+#modalGuilda .gld-ativa-ident {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+#modalGuilda .gld-ativa-titulo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#modalGuilda .gld-ativa-titulo b {
+  font-size: 1.14rem;
+  font-weight: 900;
+  color: #2b1b0b;
+}
+#modalGuilda .gld-ativa-ident small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.82rem;
+  color: #5a3a28;
+}
+#modalGuilda .gld-ativa-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 12px;
+}
+#modalGuilda .gld-mural-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#modalGuilda .gld-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 70px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 2px solid #5a3a28;
+  background: #fff9ea;
+  color: #2b1b0b;
+  font-family: inherit;
+  font-size: 0.88rem;
+  resize: vertical;
+}
+#modalGuilda .gld-membro-li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: rgba(246, 234, 208, .58);
+  border: 1.5px solid rgba(90, 58, 40, .42);
+}
+#modalGuilda .gld-membro-foto {
+  width: 36px;
+  height: 36px;
+  padding: 3px;
+  box-sizing: border-box;
+  background: url('../assets/ui/ui_pg_slot.png') 0 0 / 100% 100% no-repeat;
+  object-fit: cover;
+}
+#modalGuilda .gld-membro-li > div {
+  flex: 1;
+  min-width: 0;
+}
+#modalGuilda .gld-membro-li b {
+  display: block;
+  font-size: 0.88rem;
+  color: #2b1b0b;
+}
+#modalGuilda .gld-membro-li small {
+  font-size: 0.76rem;
+  color: #5a3a28;
+}
+#modalGuilda .gld-tag-editar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#modalGuilda .gld-tag-editar .gld-input {
+  width: 115px;
+  flex: none;
+}
+#modalGuilda #gldEditTagCont {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #5a3a28;
+}
+#modalGuilda .gld-vazio {
+  padding: 18px 12px;
+  text-align: center;
+  border-radius: 9px;
+  border: 1.5px dashed #b59d7a;
+  color: #6b4a2e;
+}
+
+@media (max-width: 760px) {
+  #modalGuilda .gld-corpo {
+    overflow-y: auto;
+  }
+  #modalGuilda .gld-grid,
+  #modalGuilda .gld-ativa-grid {
+    grid-template-columns: 1fr;
+  }
+}

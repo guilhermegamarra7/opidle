@@ -1,0 +1,654 @@
+<!doctype html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+  <title>OPIDLE</title>
+
+  <link rel="icon" href="assets/retratos/luffy.png">
+
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <link rel="stylesheet" href="css/clean.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/modern_ui.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:wght@500;700;800&family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/card_heroi.css">
+  <link rel="stylesheet" href="css/janelas_bdo.css">
+  <link rel="stylesheet" href="css/carta_viva.css">
+  <link rel="stylesheet" href="css/vista_ilha.css">
+  <link rel="stylesheet" href="css/mapa_cartas.css">
+  <link rel="stylesheet" href="css/fases_mapa.css">
+  <link rel="stylesheet" href="css/card_boss.css">
+  <link rel="stylesheet" href="css/hud_party.css">
+  <link rel="stylesheet" href="css/ui_pack.css">
+  <link rel="stylesheet" href="css/hunt_desbloqueada.css">
+  <link rel="stylesheet" href="css/char_panel.css">
+  <link rel="stylesheet" href="css/personagem.css">
+  <link rel="stylesheet" href="css/diario.css">
+  <link rel="stylesheet" href="css/revelar_card.css">
+  <link rel="stylesheet" href="css/expedicoes.css">
+  <link rel="stylesheet" href="css/forja.css">
+  <link rel="stylesheet" href="css/diarias_chefe.css">
+  <link rel="stylesheet" href="css/personagem_kit.css">
+  <link rel="stylesheet" href="css/janelas_kit.css">
+  <link rel="stylesheet" href="css/social.css">
+  <link rel="stylesheet" href="css/bestiario.css">
+  <link rel="stylesheet" href="css/comercio.css">
+  <link rel="stylesheet" href="css/gacha_liberado.css">
+  <link rel="stylesheet" href="css/taverna.css">
+
+</head>
+
+<body>
+
+  <div class="tela-jogo" id="telaJogo">
+    <canvas id="mundo" aria-label="Mapa da zona com a tripulação"></canvas>
+    <div class="aviso" id="aviso" hidden></div>
+    <div class="carregando" id="carregando">Içando as velas…</div>
+  </div>
+
+  <div class="hud">
+    <div class="h-esq-topo">
+      <section class="h-painel h-latao h-mini" hidden>
+        <canvas id="minimapa" width="234" height="110" aria-label="Minimapa"></canvas>
+        <footer>
+          <span>Minimapa</span>
+          <button class="h-ico" id="mBtnMapa" title="Carta náutica (M)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 3.5l4-1.5 5 2 4-1.5v10l-4 1.5-5-2-4 1.5zM5.5 2v10M10.5 4v10"/></svg></button>
+        </footer>
+      </section>
+
+      <div class="h-moedas" hidden>
+        <div class="h-painel h-moeda" title="Berries">
+          <span class="h-berry"><img class="berry-ico berry-hud" src="assets/ui/berry.png" alt="Berries"></span>
+          <div><b id="berries">0</b><small id="taxa">+0 /s</small></div>
+        </div>
+        <div class="h-painel h-moeda" title="Cristais: moeda do gacha">
+          <img src="assets/ui/gema.png" alt="cristais"><b id="cristais">0</b>
+          <button class="h-btn h-btn-ouro" id="btnTaverna" style="display:none;">Invocar</button>
+        </div>
+      </div>
+      <section class="h-party-solta">
+        <div id="tripulantes" class="h-frames"></div>
+        <button class="h-btn h-btn-ouro h-btn-gerenciar" id="btnGerenciar" title="Elenco completo: trocar, escalar e tirar tripulantes">⇄ Trocar tripulantes</button>
+        <div id="sinergias" class="h-sinergias"></div>
+        <button class="h-link" id="btnOrdenarFila" title="Tanques na frente, dano no meio, suporte atrás" hidden>Ordem automática</button>
+      </section>
+    </div>
+
+    <div class="h-centro">
+      <section class="h-painel h-latao h-zona">
+        <h2 id="zonaNome">—</h2>
+        <small id="zonaSub"></small>
+        <span class="h-zona-nivel" id="zonaNivel"></span>
+      </section>
+      <div class="h-chefe" id="relogioChefe" hidden>
+        <span id="relogioNome">Chefe</span>
+        <div class="h-barra"><i id="relogioBarra"></i></div>
+        <b id="relogioTexto">40s</b>
+      </div>
+      <div class="h-painel h-evento" id="eventoBanner" hidden>
+        <div><b id="eventoTitulo"></b><small id="eventoSub"></small></div>
+        <button class="h-btn h-btn-perigo" id="btnDefender">Defender</button>
+      </div>
+    </div>
+
+    <div class="h-dir-topo">
+
+      <section class="h-painel h-quest">
+        <header class="h-cab" hidden>Missões <span class="h-fio"></span></header>
+        <div class="mq-sucesso-overlay" id="missaoSucessoOverlay" hidden>
+          <img class="mq-sucesso-brilho" src="assets/ui/missao_brilho.png" alt="">
+          <img class="mq-sucesso-banner" src="assets/ui/missao_success.png" alt="Success">
+        </div>
+        <div class="mq" id="missaoAbates">
+          <p><span id="progressoRotulo">Abates</span><b id="progressoTexto">0/10</b></p>
+          <div class="h-barra h-barra-ouro"><i id="progressoBarra"></i></div>
+          <button class="h-btn mq-btn" id="btnResgatar" hidden>Resgatar</button>
+        </div>
+        <div class="mq" id="missaoNivel">
+          <p><span id="nivelRotulo">Próxima área</span><b id="nivelTexto">Nv 1/1</b></p>
+          <div class="h-barra"><i id="nivelBarra"></i></div>
+          <button class="h-btn mq-btn" id="btnProxArea" hidden>Ir para a próxima área</button>
+        </div>
+        <button class="h-btn h-btn-perigo" id="btnChefe" hidden>Desafiar chefe</button>
+      </section>
+      <button id="hudCardBoss" class="hud-frag-card" hidden type="button"></button>
+    </div>
+
+    <div class="h-esq-baixo">
+      <div class="h-comercio-cards" aria-label="Comércio e baús">
+        <button type="button" id="btnRmtCard" class="h-card-atalho h-card-rmt" title="Mercado em Berries (RMT em R$ fechado no lançamento)">
+          <span class="h-card-ico" aria-hidden="true"><img src="assets/icones_kit/mercado.png" alt=""></span>
+          <span class="h-card-txt">
+            <strong>Mercado</strong>
+            <small>Berries · RMT 🔒</small>
+          </span>
+          <span class="h-card-pill" id="badgeRmtCard" hidden>0</span>
+        </button>
+        <button type="button" id="btnNpcsCard" class="h-card-atalho h-card-npcs" title="Estande da Nami: equipamentos comuns, armas comuns e foods iniciais">
+          <span class="h-card-ico" aria-hidden="true"><img class="suave" src="assets/icones_cards/nami.webp" alt=""></span>
+          <span class="h-card-txt">
+            <strong>NPCs</strong>
+            <small>Bazar da Nami</small>
+          </span>
+          <span class="h-card-pill" id="badgeNpcsCard">1/10</span>
+        </button>
+        <button type="button" id="btnBausCard" class="h-card-atalho h-card-baus" title="Abrir inventário de Baús de equipamentos">
+          <span class="h-card-ico" aria-hidden="true"><img src="assets/equip/bau_foosha.png" alt=""></span>
+          <span class="h-card-txt">
+            <strong>Baús</strong>
+            <small id="subBausCard">Ver baús de equipamentos</small>
+          </span>
+          <span class="h-card-pill" id="badgeBausCard" hidden>0</span>
+        </button>
+      </div>
+      <div class="h-banner-invocar-wrap">
+        <button id="btnInvocarBanner" class="h-btn-invocar-banner" title="Taverna: Invocação de Heróis Piratas (Foil TCG)">
+          <img src="assets/icones_novos/btn_invocar.png" alt="Invocar Heróis">
+        </button>
+      </div>
+
+      <nav class="h-painel h-menu" id="menuPrincipal" aria-label="Menu">
+        <button id="btnMapaMundi" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/mapa.png');" title="Carta náutica (M)">
+          <img src="assets/icones_kit/mapa.png" alt="Carta Náutica">
+          <span class="h-badge" id="badgeMapa" hidden>0</span>
+          <span class="tecla-badge">M</span>
+        </button>
+        <button id="btnNavio" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/navio.png');" title="Meu navio (H)">
+          <img src="assets/icones_kit/navio.png" alt="Meu navio">
+          <span class="h-badge" id="badgeNavio" hidden>!</span>
+          <span class="tecla-badge" aria-hidden="true">H</span>
+        </button>
+        <button id="btnBestiario" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/bestiario.png');" title="Bestiário: monstros, chefes e maestria (B)">
+          <img src="assets/icones_kit/bestiario.png" alt="Bestiário">
+          <span class="h-badge" id="badgeBestiario" hidden>0</span>
+          <span class="tecla-badge">B</span>
+        </button>
+        <button id="btnCalendario" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/calendario.png');" title="Calendário de login e Passe (C)">
+          <img src="assets/icones_kit/calendario.png" alt="Calendário">
+          <span class="h-badge" id="badgeCalendario" hidden>!</span>
+          <span class="tecla-badge">C</span>
+        </button>
+
+        <button id="btnIlha" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/lobby.png');" title="Lobby: o Black Market da tripulação (V)">
+          <img src="assets/icones_kit/lobby.png" alt="Lobby">
+          <span class="tecla-badge" aria-hidden="true">V</span>
+        </button>
+        <button id="btnDiario" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/missoes.png');" title="Missões diárias (Q)">
+          <img src="assets/icones_kit/missoes.png" alt="Missões Diárias">
+          <span class="tecla-badge">Q</span>
+          <span class="h-badge" id="badgeDiario" hidden>!</span>
+        </button>
+        <button id="btnGuilda" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/guilda.png');" title="Guilda (G)">
+          <img src="assets/icones_kit/guilda.png" alt="Guilda">
+          <span class="tecla-badge">G</span>
+        </button>
+        <button id="btnAmigos" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/amigos.png');" title="Amigos (N)">
+          <img src="assets/icones_kit/amigos.png" alt="Amigos">
+          <span class="tecla-badge">N</span>
+        </button>
+        <button id="btnMail" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/correio.png');" title="Correio (L)">
+          <img src="assets/icones_kit/correio.png" alt="Mail">
+          <span class="h-badge" id="badgeCorreio" hidden>0</span>
+          <span class="tecla-badge" aria-hidden="true">L</span>
+        </button>
+        <button id="btnInventario" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/inventario.png');" title="Inventário (I)">
+          <img src="assets/icones_kit/inventario.png" alt="Inventário">
+          <span class="tecla-badge" aria-hidden="true">I</span>
+        </button>
+
+        <button id="btnBounty" class="btn-emblema-novo" title="Cartaz de recompensa e ranking"><img src="assets/icones_kit/recompensa.png" alt="Procurados"></button>
+        <button id="btnBauAfk" class="btn-emblema-novo" title="Baú AFK: recursos acumulados"><img src="assets/icones_kit/bauafk.png" alt="Baú AFK"></button>
+        <button id="btnOpcoes" class="btn-emblema-novo" title="Opções e salvamento"><img src="assets/icones_kit/opcoes.png" alt="Opções"></button>
+        <button id="btnDiscord" class="btn-emblema-novo" title="Entrar no Discord" data-url=""><img src="assets/icones_kit/discord.png" alt="Discord"></button>
+        <button id="btnInstagram" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/instagram.png');" title="Seguir no Instagram" data-url=""><img src="assets/icones_kit/instagram.png" alt="Instagram"></button>
+        <button id="btnTwitter" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/twitter.png');" title="Seguir no Twitter / X" data-url=""><img src="assets/icones_kit/twitter.png" alt="Twitter"></button>
+        <button id="btnTwitch" class="btn-emblema-novo" style="--foil-mask: url('../assets/icones_kit/twitch.png');" title="Assistir na Twitch" data-url=""><img src="assets/icones_kit/twitch.png" alt="Twitch"></button>
+        <div class="h-painel h-opcoes" id="painelOpcoes" hidden>
+          <span id="statusSave">Progresso salvo no navegador.</span>
+          <button class="h-btn" id="btnSalvar">Salvar agora</button>
+          <button class="h-btn h-btn-perigo" id="btnReiniciar">Reiniciar progresso</button>
+        </div>
+      </nav>
+    </div>
+
+    <section class="h-painel h-latao h-acao">
+      <div id="barraHabs" class="h-acao-linhas" aria-label="Habilidades equipadas"></div>
+      <div class="h-xp" title="Experiência do capitão">
+        <b>Nv <span id="bdmBlNivel">1</span></b>
+        <div class="h-barra h-barra-xp"><i id="hudXp"></i></div>
+        <span id="bdmBlExp">0%</span>
+      </div>
+    </section>
+
+    <section class="h-painel h-chat" id="painelDiarioBordo">
+      <header class="h-abas" id="abasDiario">
+        <button class="on" data-filtro="">Geral</button>
+        <button data-filtro="loot">Loot</button>
+        <button data-filtro="combate">Combate</button>
+        <button data-filtro="sistema">Sistema</button>
+        <span class="h-fio"></span>
+        <button class="h-ico" id="btnAbrirLivroDiario" title="Missões diárias"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3c2-1 4-1 6 1v10c-2-2-4-2-6-1zM14 3c-2-1-4-1-6 1v10c2-2 4-2 6-1z"/></svg></button>
+        <button class="h-ico" id="btnToggleDiario" title="Recolher / expandir"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></button>
+      </header>
+      <ul id="diario"></ul>
+      <form class="chat-form" id="formChat" autocomplete="off">
+        <input type="text" class="chat-input" id="inputChat" placeholder="Digite sua mensagem..." maxlength="160">
+        <button type="submit" class="chat-enviar" title="Enviar" aria-label="Enviar mensagem"></button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal" id="modalTripulacao" hidden>
+
+    <section class="janela modal-janela" role="dialog" aria-modal="true" aria-labelledby="tripulacaoTitulo">
+
+      <header class="janela-titulo">
+
+        <span id="tripulacaoTitulo">Gerenciar Tripulação</span>
+
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
+
+      </header>
+
+      <div class="ficha-corpo">
+
+        <p class="tripulacao-dica">Escale tripulantes para a party em campo (máx. 3) ou use Kit para treinar habilidades, talentos e equipamentos.</p>
+
+        <div id="emCampoModal" class="em-campo-modal"></div>
+        <div id="reservas" class="tripulantes reservas"></div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="modal" id="modalEscolherIlha" hidden>
+
+    <section class="janela modal-janela" style="max-width:680px;" role="dialog" aria-modal="true" aria-labelledby="escolherIlhaTitulo">
+
+      <header class="janela-titulo">
+
+        <span id="escolherIlhaTitulo">🗺️ Escolha a Casa da sua Tripulação</span>
+
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
+
+      </header>
+
+      <div class="ficha-corpo" id="escolherIlhaCorpo">
+
+        <p class="tripulacao-dica" style="margin-bottom:14px; text-align:center;">
+
+          Escolha uma das 3 ilhas para ser a sua "casa" e o porto seguro permanente do bando.<br>
+
+          <small style="color:#ffd700;">(Você pode alternar livremente entre as 3 ilhas no menu da Ilha a qualquer momento!)</small>
+
+        </p>
+
+        <div class="grade-ilhas" id="cardsEscolherIlha" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:12px;"></div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="modal" id="ficha" hidden>
+
+    <section class="janela modal-janela" role="dialog" aria-modal="true" aria-labelledby="fichaTitulo">
+
+      <header class="janela-titulo">
+
+        <span id="fichaTitulo"></span>
+
+        <button class="fechar" id="fichaFechar" aria-label="Fechar">×</button>
+
+      </header>
+
+      <div class="ficha-corpo" id="fichaCorpo"></div>
+
+    </section>
+
+  </div>
+
+  <div class="modal" id="taverna" hidden>
+
+    <section class="janela modal-janela" role="dialog" aria-modal="true" aria-labelledby="tavernaTitulo">
+
+      <header class="janela-titulo">
+
+        <span id="tavernaTitulo">Taverna — Invocar piratas</span>
+
+        <span class="titulo-cristais"><img class="gema" src="assets/ui/gema.png" alt="cristais"><b id="tavernaCristais">0</b></span>
+
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
+
+      </header>
+
+      <div class="ficha-corpo" id="tavernaCorpo"></div>
+
+    </section>
+
+  </div>
+
+  <div class="modal" id="offline" hidden>
+
+    <section class="janela modal-janela modal-pequena" role="dialog" aria-modal="true" aria-labelledby="offlineTitulo">
+
+      <header class="janela-titulo">
+
+        <span id="offlineTitulo">Enquanto você estava fora…</span>
+
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
+
+      </header>
+
+      <div class="ficha-corpo" id="offlineCorpo"></div>
+
+    </section>
+
+  </div>
+
+  <div class="modal pg-modal" id="personagem" hidden></div>
+
+  <div class="modal" id="inventario" hidden>
+    <section class="janela modal-janela modal-inventario" role="dialog" aria-modal="true" aria-labelledby="inventarioTitulo">
+      <header class="janela-titulo">
+        <span id="inventarioTitulo">Inventário</span>
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
+      </header>
+      <div class="ficha-corpo" id="inventarioCorpo"></div>
+    </section>
+  </div>
+
+  <div class="modal" id="forja" hidden>
+    <section class="janela modal-janela fj-janela" role="dialog" aria-modal="true" aria-labelledby="forjaTitulo">
+      <header class="janela-titulo fj-cabecalho">
+        <button type="button" class="fj-voltar" id="forjaVoltar" hidden>← Navio</button>
+        <span id="forjaTitulo">Oficina &amp; Forja</span>
+        <span class="fj-berries-pill" id="forjaBerries"></span>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
+      </header>
+      <div class="fj-toast" id="forjaToast" role="status" aria-live="polite" hidden></div>
+      <div class="ficha-corpo fj-corpo" id="forjaCorpo"></div>
+    </section>
+  </div>
+
+  <div class="modal" id="modalNavio" hidden>
+    <section class="janela modal-janela navio-janela" role="dialog" aria-modal="true" aria-labelledby="navioTitulo">
+      <header class="janela-titulo navio-cabecalho">
+        <button type="button" class="navio-voltar" id="navioVoltar" hidden>← Navio</button>
+        <span id="navioTitulo">Meu navio</span>
+        <span class="navio-berries" id="navioBerries"></span>
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
+      </header>
+      <div class="navio-palco" id="navioMapaView">
+        <div class="navio-mapa">
+          <img class="navio-img" src="assets/ui/navio_interior.webp" width="1024" height="572" loading="lazy" fetchpriority="low" alt="Interior do navio com 7 compartimentos">
+
+          <button id="btnForja" type="button" class="navio-sala bloqueada" data-ala="forja" style="--x:22.8%; --y:29.0%; --w:16.8%; --h:23.8%;" title="Forja: encantamento e Cubo de Síntese">
+            <span class="navio-sala-arte" hidden><img src="assets/ui/navio_forja.webp" width="960" height="536" loading="lazy" fetchpriority="low" alt=""></span>
+            <span class="navio-sala-placa" hidden><b>Forja</b><small class="navio-sala-tag" hidden></small></span>
+            <span class="navio-lock-card">
+              <img src="assets/ui/ui_pg_lock.png" alt="">
+              <span>Desbloqueie a <b>Forja</b> · Cabine <span class="navio-lvl">lvl 2</span></span>
+            </span>
+          </button>
+
+          <button id="btnExpedicoes" type="button" class="navio-sala bloqueada" data-ala="expedicoes" style="--x:44.6%; --y:30.6%; --w:15.2%; --h:22.2%;" title="Expedições: tripulantes reservas no mar">
+            <span class="navio-sala-arte" hidden><img src="assets/ui/navio_expedicoes.webp" width="960" height="536" loading="lazy" fetchpriority="low" alt=""></span>
+            <span class="navio-sala-placa" hidden><b>Expedições</b><small class="navio-sala-tag" hidden></small></span>
+            <span class="navio-lock-card">
+              <img src="assets/ui/ui_pg_lock.png" alt="">
+              <span>Desbloqueie as <b>Expedições</b> · Cabine <span class="navio-lvl">lvl 3</span></span>
+            </span>
+            <span class="h-badge" id="badgeExpedicoes" hidden>0</span>
+          </button>
+
+          <button id="btnCozinha" type="button" class="navio-sala navio-sala-cozinha bloqueada" data-ala="cozinha" style="--x:22.5%; --y:57.5%; --w:17.2%; --h:25.1%;" title="Cozinha: compre comidas e configure auto-cura">
+            <span class="navio-sala-arte" hidden><img src="assets/ui/navio_cozinha.webp" width="960" height="536" loading="lazy" fetchpriority="low" alt=""></span>
+            <span class="navio-sala-placa" hidden><b>Cozinha</b><small class="navio-sala-tag" hidden></small></span>
+            <span class="navio-lock-card">
+              <img src="assets/ui/ui_pg_lock.png" alt="">
+              <span>Desbloqueie a <b>Cozinha</b> · Cabine <span class="navio-lvl">lvl 1</span></span>
+            </span>
+          </button>
+
+          <button id="btnTreino" type="button" class="navio-sala bloqueada" data-ala="treinamento" style="--x:41.2%; --y:57.5%; --w:21.0%; --h:25.1%;" title="Treinamento: evolua o nível da tripulação">
+            <span class="navio-sala-arte" hidden><img src="assets/ui/navio_treinamento.webp" width="960" height="536" loading="lazy" fetchpriority="low" alt=""></span>
+            <span class="navio-sala-placa" hidden><b>Treinamento</b><small class="navio-sala-tag" hidden></small></span>
+            <span class="navio-lock-card">
+              <img src="assets/ui/ui_pg_lock.png" alt="">
+              <span>Desbloqueie o <b>Treinamento</b> · Cabine <span class="navio-lvl">lvl 4</span></span>
+            </span>
+          </button>
+
+          <button id="btnBiblioteca" type="button" class="navio-sala navio-sala-biblioteca bloqueada" data-ala="biblioteca" style="--x:63.6%; --y:40.2%; --w:22.0%; --h:21.0%;" title="Sala dos Poneglyphs: pesquisas permanentes">
+            <span class="navio-sala-arte" hidden><img src="assets/ui/navio_poneglyphs.webp" width="960" height="536" loading="lazy" fetchpriority="low" alt=""></span>
+            <span class="navio-sala-placa" hidden><b>Poneglyphs</b><small class="navio-sala-tag" hidden></small></span>
+            <span class="navio-lock-card">
+              <img src="assets/ui/ui_pg_lock.png" alt="">
+              <span>Desbloqueie os <b>Poneglyphs</b> · Cabine <span class="navio-lvl">lvl 5</span></span>
+            </span>
+          </button>
+
+          <button id="btnCabine" type="button" class="navio-sala desbloqueada" data-ala="cabine" style="--x:67.4%; --y:17.5%; --w:14.8%; --h:17.5%;" title="Cabine do Capitão: centro de comando do navio">
+            <span class="navio-sala-arte"><img src="assets/ui/navio_cabine.webp" width="960" height="536" loading="lazy" fetchpriority="low" alt=""></span>
+            <span class="navio-sala-placa"><b>Cabine</b><small class="navio-sala-tag" id="tagCabineLvl">Nv 0</small></span>
+            <span class="navio-lock-card" hidden>
+              <img src="assets/ui/ui_pg_lock.png" alt="">
+              <span>Desbloqueie a <b>Cabine do Capitão</b> · Cabine <span class="navio-lvl">lvl 0</span></span>
+            </span>
+            <span class="navio-up-badge" id="badgeCabineUp" hidden title="Upgrade disponível">▲</span>
+          </button>
+
+          <button id="btnPorao" type="button" class="navio-sala bloqueada" data-ala="porao" style="--x:63.6%; --y:65.4%; --w:17.4%; --h:28.1%;" title="Porão de Carga: armazém e baús">
+            <span class="navio-sala-arte" hidden><img src="assets/ui/navio_armazem.webp" width="960" height="536" loading="lazy" fetchpriority="low" alt=""></span>
+            <span class="navio-sala-placa" hidden><b>Porão</b><small class="navio-sala-tag" hidden></small></span>
+            <span class="navio-lock-card">
+              <img src="assets/ui/ui_pg_lock.png" alt="">
+              <span>Desbloqueie o <b>Porão de Carga</b> · Cabine <span class="navio-lvl">lvl 6</span></span>
+            </span>
+          </button>
+        </div>
+        <div class="navio-barra" id="navioBarra"></div>
+      </div>
+      <div class="navio-sala-view" id="navioSalaView" hidden></div>
+    </section>
+  </div>
+
+  <dialog id="modalBauReveal" class="bau-reveal-dialog" closedby="any" aria-labelledby="bauRevealTitulo">
+    <div class="bau-reveal-caixa">
+      <header class="bau-reveal-topo">
+        <h2 id="bauRevealTitulo">Baú Aberto</h2>
+        <div class="bau-reveal-meta" id="bauRevealMeta"></div>
+      </header>
+      <div class="bau-reveal-grade" id="bauRevealGrade"></div>
+      <footer class="bau-reveal-rodape">
+        <label class="bau-reveal-pular">
+          <input type="checkbox" id="bauRevealPular">
+          <span>Pular animação</span>
+        </label>
+        <div class="bau-reveal-acoes" id="bauRevealAcoes"></div>
+      </footer>
+      <div class="pg-card bau-reveal-tip" id="bauRevealTip" hidden></div>
+    </div>
+  </dialog>
+
+  <dialog id="modalRmt" class="comercio-dialog rmt-bdo-dialog" closedby="any" aria-labelledby="rmtTitulo">
+    <div class="com-caixa">
+      <header class="com-topo">
+        <h1 id="rmtTitulo">Mercado RMT · Dinheiro Real</h1>
+        <div class="com-topo-saldos">
+          <span class="com-pill com-pill-brl" id="rmtSaldoPill" title="Saldo RMT disponível">R$ 0,00</span>
+          <span class="com-pill com-pill-gema" id="rmtGemasPill" title="Gemas"><img class="gema" src="assets/ui/gema.png" alt=""> 0</span>
+          <span class="com-pill com-pill-berry" id="rmtBerriesPill" title="Berries"><img class="berry-ico" src="assets/ui/berry.png" alt=""> 0</span>
+        </div>
+        <button type="button" class="com-fechar" data-fechar aria-label="Fechar">×</button>
+      </header>
+      <div class="com-toast" id="rmtToast" role="status" aria-live="polite" hidden></div>
+      <div class="cm-shell">
+        <div class="cm-rail" id="rmtTablist" role="tablist" aria-orientation="vertical" focusgroup="tablist nomemory" aria-label="Modos do Mercado RMT">
+          <button type="button" role="tab" class="cm-rail-tab" id="rmtTabComprar" data-rmt-aba="comprar" aria-selected="true" focusgroupstart autofocus>
+            <span class="cm-rail-ico" aria-hidden="true"><img src="assets/icones_kit/rmt_comprar.png" alt=""></span>
+            <span>Comprar</span>
+          </button>
+          <button type="button" role="tab" class="cm-rail-tab" id="rmtTabVender" data-rmt-aba="vender" aria-selected="false">
+            <span class="cm-rail-ico" aria-hidden="true"><img src="assets/icones_kit/rmt_vender.png" alt=""></span>
+            <span>Vender</span>
+          </button>
+          <button type="button" role="tab" class="cm-rail-tab" id="rmtTabBerries" data-rmt-aba="berries" aria-selected="false">
+            <span class="cm-rail-ico" aria-hidden="true"><img src="assets/icones_kit/mercado.png" alt=""></span>
+            <span>Berries</span>
+          </button>
+          <button type="button" role="tab" class="cm-rail-tab" id="rmtTabCarteira" data-rmt-aba="carteira" aria-selected="false">
+            <span class="cm-rail-ico" aria-hidden="true"><img src="assets/icones_kit/rmt_status.png" alt=""></span>
+            <span>Status</span>
+          </button>
+        </div>
+        <aside class="cm-sidebar" id="rmtSidebar" aria-label="Saldo e categorias do RMT"></aside>
+        <div class="cm-main" id="rmtPainel" role="tabpanel" aria-labelledby="rmtTabComprar" tabindex="0"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modalNpcs" class="comercio-dialog" closedby="any" aria-labelledby="npcsTitulo">
+    <div class="com-caixa">
+      <header class="com-topo">
+        <h1 id="npcsTitulo">Estande da Nami · NPCs das Ilhas</h1>
+        <div class="com-topo-saldos">
+          <span class="com-pill com-pill-berry" id="npcsBerriesPill" title="Berries disponíveis"><img class="berry-ico" src="assets/ui/berry.png" alt=""> 0</span>
+          <span class="com-pill" id="npcsMochilaPill" title="Espaços usados na mochila">Mochila 0/40</span>
+        </div>
+        <button type="button" class="com-fechar" data-fechar aria-label="Fechar">×</button>
+      </header>
+      <div class="com-toast" id="npcsToast" role="status" aria-live="polite" hidden></div>
+      <div class="comercio-tablist" id="npcsTablist" role="tablist" focusgroup="tablist nomemory" aria-label="Ilhas com NPCs"></div>
+      <div class="comercio-tabpanel" id="npcsPainel" role="tabpanel" tabindex="0"></div>
+    </div>
+  </dialog>
+
+  <div class="modal" id="bestiario" hidden>
+
+    <section class="janela modal-janela" role="dialog" aria-modal="true" aria-labelledby="bestiarioTitulo">
+
+      <header class="janela-titulo">
+
+        <span id="bestiarioTitulo">Bestiário do East Blue — Registro de Inimigos</span>
+
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
+
+      </header>
+
+      <div class="ficha-corpo" id="bestiarioCorpo"></div>
+
+    </section>
+
+  </div>
+
+  <div class="modal" id="expedicoes" hidden>
+    <section class="janela modal-janela exp-janela" role="dialog" aria-modal="true" aria-labelledby="expedicoesTitulo">
+      <header class="janela-titulo exp-cabecalho">
+        <button type="button" class="exp-voltar" id="expVoltar" hidden>← Navio</button>
+        <span id="expedicoesTitulo">Expedições</span>
+        <span class="exp-gemas-pill" id="expGemasPill" title="Gemas coletadas em expedições nesta semana (reseta na segunda)"></span>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
+      </header>
+      <div class="exp-toast" id="expToast" role="status" aria-live="polite" hidden></div>
+      <div class="ficha-corpo exp-corpo" id="expedicoesCorpo"></div>
+    </section>
+  </div>
+
+  <div class="modal" id="mapaMundi" hidden>
+
+    <section class="janela modal-janela modal-carta-nautica" role="dialog" aria-modal="true" aria-labelledby="mapaMundiTitulo">
+
+      <header class="janela-titulo">
+
+        <span id="mapaMundiTitulo">🧭 Carta Náutica · East Blue</span>
+
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
+
+      </header>
+
+      <div class="ficha-corpo" id="mapaMundiCorpo"></div>
+
+    </section>
+
+  </div>
+
+  <div class="modal" id="modalBounty" hidden>
+
+    <section class="janela modal-janela modal-bounty" role="dialog" aria-modal="true" aria-labelledby="bountyTitulo">
+
+      <header class="janela-titulo">
+
+        <span id="bountyTitulo">🏴‍☠️ Recompensa da Marinha · DEAD OR ALIVE</span>
+
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
+
+      </header>
+
+      <div class="ficha-corpo" id="bountyCorpo"></div>
+
+    </section>
+
+  </div>
+
+  <div class="modal modal-diario" id="modalDiario" hidden>
+    <div class="diario-janela" role="dialog" aria-modal="true" aria-labelledby="diarioTitulo">
+      <div class="diario-topo">
+        <div class="diario-titulo-wrap">
+          <span class="diario-titulo-ico" aria-hidden="true">📜</span>
+          <span id="diarioTitulo">Diário de Bordo</span>
+        </div>
+        <div class="diario-topo-dir">
+          <span class="diario-cristais" id="diarioCristais"><img class="gema" src="assets/ui/gema.png" alt=""> 0</span>
+          <button type="button" class="diario-fechar" data-fechar aria-label="Fechar">×</button>
+        </div>
+      </div>
+      <div class="diario-abas-wrap" id="diarioAbas"></div>
+      <div class="diario-corpo" id="diarioCorpo"></div>
+      <div class="diario-toast" id="diarioToast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalBauAfk" hidden>
+
+    <section class="janela modal-janela modal-pequena modal-bau-afk" role="dialog" aria-modal="true" aria-labelledby="bauAfkTitulo">
+
+      <header class="janela-titulo">
+
+        <span id="bauAfkTitulo">🪙 Going Merry · Baú Náutico Offline</span>
+
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
+
+      </header>
+
+      <div class="ficha-corpo" id="bauAfkCorpo"></div>
+
+    </section>
+
+  </div>
+
+  <script src="src/trava_zoom.js"></script>
+  <script>
+["btnDiscord","btnInstagram","btnTwitter","btnTwitch"].forEach(function(id){document.getElementById(id)?.addEventListener("click",function(){var u=this.dataset.url;if(u)window.open(u,"_blank","noopener,noreferrer");});});
+</script>
+  <script type="module" src="src/main.js"></script>
+
+</body>
+
+</html>

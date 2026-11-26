@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPIDLE</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <style>
+    body { margin: 0; background: #0d0806; color: #ecdfc6; font-family: 'Game', Verdana, sans-serif; display: grid; grid-template-columns: 1fr 300px; height: 100vh; }
+    #mundo { width: 100%; height: 100%; display: block; background: #000; image-rendering: pixelated; }
+    #lado { overflow-y: auto; padding: 10px; background: #1a100b; border-left: 1px solid #000; display: grid; gap: 8px; align-content: start; }
+    select, button { font: inherit; background: #2a1a10; color: #ecdfc6; border: 1px solid #5a3a22; padding: 4px 6px; cursor: pointer; }
+    button:hover { background: #3a2416; }
+    .hab { display: flex; align-items: center; gap: 6px; text-align: left; }
+    .hab img { width: 28px; height: 28px; }
+    .hab small { color: #b49a7a; display: block; font-size: 10px; }
+    .dica { font-size: 11px; color: #b49a7a; line-height: 1.4; }
+    body.embed { display: block; overflow: hidden; } body.embed #lado { display: none; }
+    h3 { margin: 6px 0 0; font-size: 13px; color: #e8c25a; }
+</style>
+</head>
+<body>
+  <canvas id="mundo"></canvas>
+  <div id="lado">
+    <select id="heroi"></select>
+    <div class="dica">WASD / setas: andar. Clique numa skill para usá-la no boneco (ele não morre nem ataca).
+      Skills com "requer" ligam o buff junto.</div>
+    <label><input type="checkbox" id="auto"> Ataque básico automático</label>
+    <button id="reposicionar">Boneco na frente do herói</button>
+    <h3>Skills</h3>
+    <div id="habs" style="display:grid;gap:4px"></div>
+  </div>
+<script type="module">
+import { novoEstado } from './src/motor/estado.js';
+import { passo, mudarZona } from './src/motor/combate.js';
+import { DT } from './src/motor/formulas.js';
+import { criarMundo } from './src/ui/mundo.js';
+import { TRIPULANTES } from './src/dados/tripulacao.js';
+import { KITS, HABILIDADES, BASICOS } from './src/dados/habilidades.js';
+import { iconeDe } from './src/ui/ficha.js';
+import { mapaDaZona } from './src/motor/mapa.js';
+
+const atlas = await (await fetch('assets/atlas.json')).json();
+await document.fonts.load('10px Game').catch(() => {});
+const estado = novoEstado(1);
+const mundo = criarMundo(document.getElementById('mundo'), atlas, () => {});
+const sel = document.getElementById('heroi');
+for (const t of Object.values(TRIPULANTES)) sel.add(new Option(t.nome, t.id));
+
+let heroi = 'luffy';
+let forcar = null;
+const teclas = new Set();
+
+function montar(id) {
+  heroi = id;
+  for (const h of Object.keys(TRIPULANTES)) estado.tripulantes[h] ??= { nivel: 1, xp: 0, hp: 1, habilidades: [], recargas: {}, buffs: [], ko: 0, timer: 0 };
+  estado.party = [id];
+  const t = estado.tripulantes[id];
+  Object.assign(t, { nivel: 300, habilidades: [...(KITS[id] ?? [])], recargas: {}, buffs: [], ko: 0, hp: 1e12, silencio: 0, encolhido: null, timer: 0 });
+  estado.zonas[0].liberada = true;
+  estado.zonaAtual = -2; mudarZona(estado, 0, null);
+  if (estado.viagem) estado.viagem.t = estado.viagem.dur;
+  estado.campo.zona = null;
+  rodar(3);
+  const box = document.getElementById('habs');
+  box.replaceChildren();
+  const b = BASICOS[id];
+  const linha = (img, nome, info, fn) => {
+    const el = document.createElement('button'); el.className = 'hab';
+    el.innerHTML = `<img src="${img}"><span>${nome}<small>${info}</small></span>`; el.onclick = fn; box.append(el);
+  };
+  linha(iconeDe({ icone: b?.icone, efeito: TRIPULANTES[id].golpe?.efeito }), b?.nome ?? 'Ataque básico', 'ataque básico', () => { forcar = 'basico'; });
+  for (const hid of KITS[id] ?? []) {
+    const h = HABILIDADES[hid];
+    if (h.tipo === 'passiva') continue;
+    linha(iconeDe(h), h.nome, `${h.tipo}${h.requer ? ' · requer ' + HABILIDADES[h.requer]?.nome : ''}`, () => { forcar = hid; });
+  }
+  boneco(true);
+}
+
+function boneco(reposicionar) {
+  const c = estado.campo;
+  const p = c.party[heroi];
+  if (!p) return;
+  c.timerSpawn = Infinity;
+  if (!c.inimigos.length) return;
+  const N = Math.max(1, +new URLSearchParams(location.search).get('bonecos') || 1);
+  c.inimigos = c.inimigos.slice(0, N);
+  const e = c.inimigos[0];
+  while (c.inimigos.length < N) c.inimigos.push({ ...e, uid: e.uid * 1000 + c.inimigos.length, mov: null });
+  for (const x of c.inimigos) Object.assign(x, { hp: 1e15, hpMax: 1e15, atk: 0, atordoado: 1e9, aggro: false });
+  if (reposicionar) {
+    const mapa = mapaDaZona(estado.zonaAtual);
+    const [vx, vy] = [[0, -1], [1, 0], [0, 1], [-1, 0]][p.dir ?? 2];
+    for (let d = 2; d < 6; d++) {
+      const x = p.x + vx * d, y = p.y + vy * d;
+      if (!mapa.bloq[y * mapa.w + x]) { e.x = x; e.y = y; e.mov = null; break; }
+    }
+    const offs = [[2, -2], [2, 2], [-1, 3], [4, 0], [0, -3], [3, -4]];
+    c.inimigos.slice(1).forEach((x, i) => { const [ox, oy] = offs[i % offs.length]; x.x = e.x + ox; x.y = e.y + oy; x.mov = null; });
+  }
+}
+
+function rodar(n) {
+  for (let k = 0; k < n; k++) {
+    const c = estado.campo;
+    const t = estado.tripulantes[heroi];
+    const p = c.party[heroi];
+    c.timerSpawn = c.inimigos.length ? Infinity : 0;
+    if (p && !c.inimigos.length) c.timerSpawn = 0;
+    for (const hid of t.habilidades) if (hid !== forcar) t.recargas[hid] = 99;
+    if (forcar && forcar !== 'basico') {
+      t.recargas[forcar] = 0;
+      t.energia = 1e9;
+      const habF = HABILIDADES[forcar];
+      const req = habF?.requer;
+      t.buffs = t.buffs.filter((b) =>
+        b.hab !== habF?.semCom &&
+        !HABILIDADES[b.hab]?.bloqueia?.includes(forcar) &&
+        !(HABILIDADES[b.hab]?.transforma && b.hab !== forcar && b.hab !== req)
+      );
+      if (req && !t.buffs.some((b) => b.hab === req)) {
+        const durReq = HABILIDADES[req]?.duracao ?? 20;
+        const aposReq = HABILIDADES[req]?.transformaApos ?? 0;
+        t.buffs.push({ hab: req, atk: 0, resta: durReq, total: durReq + aposReq });
+      }
+    }
+    const auto = document.getElementById('auto').checked;
+    const basico = forcar === 'basico';
+    c.alvo = (basico || auto || forcar) && c.inimigos[0] ? c.inimigos[0].uid : 0;
+    if (!p?.acao) {
+      if (basico) t.timer = 99;
+      else if (!auto) t.timer = 0;
+    }
+    estado.forcar = forcar && forcar !== 'basico' ? forcar : null;
+    const ev = [];
+    passo(estado, DT, ev);
+    boneco(false);
+    t.hp = 1e12; t.ko = 0;
+    if (basico && (p?.acao || ev.some((x) => x.tipo === 'ataque'))) forcar = null;
+    if (forcar && forcar !== 'basico' && t.recargas[forcar] > 0) forcar = null;
+    mundo.processar(estado, ev);
+  }
+}
+
+addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (k.startsWith('arrow') || 'wasd'.includes(k)) { teclas.add(k); e.preventDefault(); } });
+addEventListener('keyup', (e) => teclas.delete(e.key.toLowerCase()));
+addEventListener('blur', () => teclas.clear());
+sel.onchange = () => montar(sel.value);
+document.getElementById('reposicionar').onclick = () => boneco(true);
+
+let acc = 0, ultimo = performance.now();
+function andar() {
+  const c = estado.campo;
+  const p = c.party[heroi];
+  if (!p || p.acao || (p.mov && p.mov.t < p.mov.dur)) return;
+  const dirs = { w: [0, -1, 0], arrowup: [0, -1, 0], d: [1, 0, 1], arrowright: [1, 0, 1], s: [0, 1, 2], arrowdown: [0, 1, 2], a: [-1, 0, 3], arrowleft: [-1, 0, 3] };
+  const k = [...teclas].reverse().find((x) => dirs[x]);
+  if (!k) return;
+  const [dx, dy, dir] = dirs[k];
+  const mapa = mapaDaZona(estado.zonaAtual);
+  const nx = p.x + dx, ny = p.y + dy;
+  p.dir = dir;
+  if (mapa.bloq[ny * mapa.w + nx] || c.inimigos.some((e) => e.x === nx && e.y === ny)) return;
+  p.mov = { dx: -dx, dy: -dy, t: 0, dur: TRIPULANTES[heroi].passo ?? 0.28 };
+  p.x = nx; p.y = ny;
+}
+
+function quadro(agora) {
+  acc += Math.min(0.25, (agora - ultimo) / 1000); ultimo = agora;
+  andar();
+  while (acc >= DT) { rodar(1); acc -= DT; }
+  mundo.desenhar(estado, acc);
+  requestAnimationFrame(quadro);
+}
+const qs = new URLSearchParams(location.search);
+if (qs.has('embed')) {
+  document.body.classList.add('embed');
+  addEventListener('message', (e) => {
+    if (e.origin !== location.origin) return;
+    const d = e.data || {};
+    if (d.heroi && d.heroi !== heroi) montar(d.heroi);
+    if (d.skill) { boneco(true); forcar = d.skill; }
+  });
+}
+const inicial = TRIPULANTES[qs.get('heroi')] ? qs.get('heroi') : 'luffy';
+sel.value = inicial;
+montar(inicial);
+if (qs.get('skill')) forcar = qs.get('skill');
+requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

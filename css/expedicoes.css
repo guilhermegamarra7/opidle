@@ -1,0 +1,626 @@
+#expedicoes {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+#expedicoes [hidden] {
+  display: none !important;
+}
+#expedicoes .exp-janela {
+  width: min(940px, calc(100vw - 48px));
+  height: min(715px, calc(100vh - 36px));
+  max-width: none;
+  max-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+#expedicoes .exp-cabecalho {
+  position: relative;
+  z-index: 4;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+#expedicoes #expedicoesTitulo {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #2b1b0b;
+}
+#expedicoes .exp-voltar {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #f6ead0;
+  border: 2px solid #5a3a28;
+  color: #3b2616;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+#expedicoes .exp-voltar:hover {
+  background: #f6d36a;
+  border-color: #a0560f;
+}
+#expedicoes .exp-cabecalho .exp-gemas-pill {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(246, 234, 208, .94);
+  border: 1.5px solid #5a3a28;
+  color: #3b2616;
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#expedicoes .exp-cabecalho .exp-gemas-pill b {
+  color: #9a5a10;
+}
+#expedicoes .exp-cabecalho .exp-gemas-pill small {
+  color: #6b4a2e;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+#expedicoes .gema {
+  vertical-align: -2px;
+  object-fit: contain;
+}
+
+#expedicoes .exp-toast {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  max-width: min(560px, calc(100% - 48px));
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 2px solid #5a3a28;
+  font-family: 'Barlow Semi Condensed', 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(20, 10, 4, .4);
+  pointer-events: none;
+}
+#expedicoes .exp-toast.bom {
+  background: #dff0d8;
+  border-color: #166534;
+  color: #144d28;
+}
+#expedicoes .exp-toast.destaque {
+  background: #fbe6a6;
+  border-color: #9a5a10;
+  color: #5a3106;
+}
+#expedicoes .exp-toast.ruim {
+  background: #f8dddd;
+  border-color: #9c2218;
+  color: #7d1710;
+}
+
+#expedicoes .exp-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 2px 2px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #2b1b0b;
+  font-family: 'Barlow Semi Condensed', 'Segoe UI', system-ui, sans-serif;
+}
+
+#expedicoes .exp-hero {
+  position: relative;
+  height: 112px;
+  flex: none;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #3b2616;
+  box-shadow: inset 0 0 0 1.5px #d9a441;
+}
+#expedicoes .exp-hero > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+#expedicoes .exp-hero-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 14px 9px;
+  background: linear-gradient(180deg, transparent 0%, rgba(20, 11, 5, .90) 72%);
+}
+#expedicoes .exp-hero-info h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffe27a;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+}
+#expedicoes .exp-hero-info p {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  color: #f6ead0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+}
+#expedicoes .exp-hero-badge {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f6d36a, #d99a2b);
+  border: 1.5px solid #3b2616;
+  color: #2b1b0b;
+  font-weight: 800;
+  font-size: 0.80rem;
+}
+
+#expedicoes .exp-slots-grid {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+#expedicoes .exp-slot {
+  min-width: 0;
+  min-height: 120px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+#expedicoes .exp-slot.vazia {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  background: rgba(255, 246, 222, .48);
+  border: 1.5px dashed #b59d7a;
+  color: #5a3a28;
+}
+#expedicoes .exp-ancora {
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #8a6a4a;
+}
+#expedicoes .exp-slot.vazia b {
+  font-size: 0.88rem;
+  color: #2b1b0b;
+}
+#expedicoes .exp-slot.vazia small {
+  font-size: 0.78rem;
+  color: #6b4a2e;
+}
+#expedicoes .exp-slot.ativa {
+  background: rgba(255, 246, 222, .82);
+  border: 2px solid #8a5624;
+  color: #2b1b0b;
+}
+#expedicoes .exp-slot.ativa.concluida {
+  background: #f3f7e8;
+  border-color: #166534;
+}
+@keyframes expSlotPulso {
+  0% { box-shadow: 0 0 0 0 rgba(217, 154, 43, .65); transform: scale(0.985); }
+  100% { box-shadow: 0 0 0 6px rgba(217, 154, 43, 0); transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #expedicoes .exp-slot.recem-enviada {
+    animation: expSlotPulso 0.6s ease-out both;
+  }
+}
+
+#expedicoes .exp-slot-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#expedicoes .exp-slot-num {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #3b2616;
+  color: #ffe27a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#expedicoes .exp-status-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 1.5px solid #5a3a28;
+}
+#expedicoes .exp-status-pill.andamento {
+  background: #fbe6a6;
+  border-color: #9a5a10;
+  color: #5a3106;
+}
+#expedicoes .exp-status-pill.pronta {
+  background: #dff0d8;
+  border-color: #166534;
+  color: #166534;
+}
+
+#expedicoes .exp-slot-missao {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #2b1b0b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#expedicoes .exp-slot-heroi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#expedicoes .exp-retrato-box {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 3px;
+  flex: none;
+  box-sizing: border-box;
+  background: url('../assets/ui/ui_pg_slot.png') 0 0 / 100% 100% no-repeat;
+}
+#expedicoes .exp-retrato-box.mini {
+  width: 36px;
+  height: 36px;
+}
+#expedicoes .exp-retrato-box > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+#expedicoes .exp-rar-tag {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #2b1b10;
+  border: 1px solid #d9a441;
+  color: #ffe27a;
+  font-size: 0.62rem;
+  font-weight: 900;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+#expedicoes .exp-heroi-dados {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#expedicoes .exp-heroi-nome,
+#expedicoes .exp-heroi-card .exp-heroi-dados b {
+  font-size: 0.90rem;
+  font-weight: 800;
+  color: #2b1b0b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#expedicoes .exp-heroi-meta,
+#expedicoes .exp-heroi-card .exp-heroi-dados small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5a3a28;
+}
+
+#expedicoes .exp-slot-rodape {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#expedicoes .exp-prog-bloco {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#expedicoes .exp-prog {
+  height: 8px;
+  border-radius: 999px;
+  background: #f6ead0;
+  border: 1.5px solid #5a3a28;
+  overflow: hidden;
+}
+#expedicoes .exp-prog > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(180deg, #f6d36a, #d99a2b);
+  border-radius: 999px;
+}
+#expedicoes .exp-slot.concluida .exp-prog > i {
+  background: linear-gradient(180deg, #74cc8c, #1f7a41);
+}
+#expedicoes .exp-tempo {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #9a5a10;
+}
+#expedicoes .exp-tempo.pronta {
+  color: #166534;
+}
+#expedicoes .exp-btn-cancelar {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 246, 222, .9);
+  border: 1.5px solid #9c2218;
+  color: #8b1e16;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+#expedicoes .exp-btn-cancelar:hover {
+  background: #fbe4e2;
+}
+#expedicoes .exp-btn-cancelar.confirmar {
+  background: #9c2218;
+  color: #fff6de;
+}
+
+#expedicoes .exp-nova-box {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(255, 246, 222, .68);
+  border: 2px solid rgba(90, 58, 40, .55);
+}
+#expedicoes .exp-nova-topo {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1.5px solid rgba(90, 58, 40, .28);
+  padding-bottom: 4px;
+}
+#expedicoes .exp-nova-topo h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #2b1b0b;
+}
+#expedicoes .exp-nova-topo span {
+  font-size: 0.80rem;
+  color: #5a3a28;
+}
+#expedicoes .exp-nova-topo b {
+  color: #9a5a10;
+}
+#expedicoes .exp-despacho-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 10px;
+}
+#expedicoes .exp-col {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#expedicoes .exp-col h5 {
+  margin: 0;
+  flex: none;
+  font-size: 0.80rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: #5a3a28;
+}
+#expedicoes .exp-missoes-lista,
+#expedicoes .exp-herois-lista {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 3px;
+  scrollbar-color: #a0805a transparent;
+}
+#expedicoes .exp-missoes-lista::-webkit-scrollbar,
+#expedicoes .exp-herois-lista::-webkit-scrollbar {
+  width: 6px;
+}
+#expedicoes .exp-missoes-lista::-webkit-scrollbar-thumb,
+#expedicoes .exp-herois-lista::-webkit-scrollbar-thumb {
+  background: #a0805a;
+  border-radius: 999px;
+}
+
+#expedicoes .exp-missao-card,
+#expedicoes .exp-heroi-card {
+  width: 100%;
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 2px solid rgba(90, 58, 40, .48);
+  background: rgba(255, 250, 236, .78);
+  color: #2b1b0b;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+#expedicoes .exp-heroi-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+}
+#expedicoes .exp-missao-card:hover,
+#expedicoes .exp-heroi-card:hover {
+  background: #fff4d6;
+  border-color: #9a5a10;
+}
+#expedicoes .exp-missao-card.ativo,
+#expedicoes .exp-heroi-card.ativo {
+  background: #fbe6a6;
+  border-color: #9a5a10;
+  box-shadow: inset 0 0 0 1px rgba(154, 90, 16, .35);
+}
+#expedicoes .exp-missao-topo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+#expedicoes .exp-missao-topo > img {
+  flex: none;
+  object-fit: contain;
+}
+#expedicoes .exp-missao-topo b {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #2b1b0b;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#expedicoes .exp-tempo-pill {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #3b2616;
+  color: #ffe27a;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+#expedicoes .exp-missao-desc {
+  margin: 0;
+  font-size: 0.80rem;
+  line-height: 1.25;
+  color: #5a3a28;
+}
+#expedicoes .exp-missao-rec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+#expedicoes .exp-rec-ouro {
+  color: #9a5a10;
+}
+#expedicoes .exp-rec-verde {
+  color: #166534;
+}
+#expedicoes .exp-vazio {
+  padding: 12px;
+  border-radius: 9px;
+  background: rgba(255, 246, 222, .55);
+  border: 1.5px dashed #b59d7a;
+  color: #5a3a28;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#expedicoes .exp-vazio b {
+  color: #2b1b0b;
+  font-size: 0.88rem;
+}
+
+#expedicoes .exp-acao-rodape {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1.5px solid rgba(90, 58, 40, .28);
+}
+#expedicoes .exp-resumo {
+  font-size: 0.84rem;
+  color: #5a3a28;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#expedicoes .exp-resumo b {
+  color: #2b1b0b;
+}
+#expedicoes .exp-btn-ouro {
+  flex: none;
+  padding: 5px 15px;
+  border-radius: 999px;
+  border: 2px solid #5a3a28;
+  background: linear-gradient(180deg, #f6d36a, #d99a2b);
+  color: #2b1b0b;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 225, .65);
+}
+#expedicoes .exp-btn-coletar {
+  padding: 4px 11px;
+  font-size: 0.78rem;
+}
+#expedicoes .exp-btn-ouro:hover:not(:disabled) {
+  filter: brightness(1.06);
+  border-color: #2b1b0b;
+}
+#expedicoes .exp-btn-ouro:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  #expedicoes .exp-corpo {
+    overflow-y: auto;
+  }
+  #expedicoes .exp-slots-grid,
+  #expedicoes .exp-despacho-grid {
+    grid-template-columns: 1fr;
+  }
+  #expedicoes .exp-missoes-lista,
+  #expedicoes .exp-herois-lista {
+    max-height: 220px;
+  }
+}

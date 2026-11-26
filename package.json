@@ -1,0 +1,8 @@
+{
+  "name": "opidle",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "jogar": "python servidor.py 8080"
+  }
+}

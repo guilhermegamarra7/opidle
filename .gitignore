@@ -1,0 +1,15 @@
+# Assets locais (distribuídos separadamente)
+assets/
+assets.rar
+*.rar
+*.zip
+*.7z
+
+# Ambiente e arquivos temporários
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+.DS_Store
+Thumbs.db

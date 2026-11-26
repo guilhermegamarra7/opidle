@@ -1,0 +1,52 @@
+.h-esq-topo { width: 230px !important; gap: 10px !important; }
+.h-mini[hidden], .h-moedas[hidden] { display: none !important; }
+
+.h-party-solta .h-frames { display: flex !important; flex-direction: column; gap: 6px !important; position: static !important; }
+.h-party-solta .h-frames .uf {
+  display: grid !important; grid-template-columns: 54px 1fr !important; gap: 10px !important; align-items: center !important;
+  width: 260px !important; height: 128px !important; padding: 26px 16px 14px 16px !important; margin: 0 !important;
+  background: url(../assets/ui/hero_status_card.png) 0 0 / 100% 100% no-repeat !important;
+  border: 0 !important; box-shadow: none !important; box-sizing: border-box !important;
+}
+
+.h-party-solta .uf-ret-borda { display: none !important; }
+.h-party-solta .uf-ret { width: 50px !important; height: 50px !important; }
+.h-party-solta .uf-ret-circulo {
+  width: 46px !important; height: 46px !important;
+  border: 2px solid #1a1009 !important; box-shadow: 0 0 0 1px #8a6a3a, inset 0 0 8px rgba(0, 0, 0, .9), 0 2px 6px rgba(0, 0, 0, .7) !important;
+}
+.h-party-solta .uf-pos { display: none !important; }
+
+.h-party-solta .uf-info { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.h-party-solta .uf-topo { display: flex !important; align-items: center; gap: 6px; margin: 0 !important; }
+.h-party-solta .uf-nome {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 800 15px/1 var(--f-ui, sans-serif) !important; color: #fff !important;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 3px rgba(0, 0, 0, .7) !important;
+}
+.h-party-solta .uf-nv {
+  position: static !important; flex: none; padding: 2px 7px !important; border-radius: 3px !important;
+  background: #1a1410 !important; border: 1px solid #5c4526 !important; color: #ffd76a !important;
+  font: 800 12px/1.1 var(--f-ui, sans-serif) !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+}
+.h-party-solta .uf-estrelas, .h-party-solta .uf-pontos, .h-party-solta .uf-papel,
+.h-party-solta .uf-menu-btn, .h-party-solta .uf-atrib, .h-party-solta .uf-acoes { display: none !important; }
+
+.h-party-solta .uf-hp { height: 15px !important; border: 1px solid #000 !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.h-party-solta .uf-hp span { font: 700 11px/13px var(--f-ui, sans-serif) !important; }
+.h-party-solta .uf-xp {
+  display: block !important; position: relative; height: 5px; margin-top: -1px;
+  background: #0a0807; border: 1px solid #000; border-radius: 1px; overflow: hidden;
+}
+.h-party-solta .uf-xp i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#7fd3ff, #2f8fd8 60%, #1d5f99); transition: width .3s; }
+.h-party-solta .h-sinergias, .h-party-solta #btnOrdenarFila { display: none !important; }
+
+.h-esq-topo { top: 78px !important; }
+.h-dir-topo { top: 78px !important; }
+
+.h-btn-gerenciar { display: block; margin-top: 6px; pointer-events: auto; font-size: 12px; padding: 4px 10px; }
+
+.em-campo-modal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; }
+.em-campo-modal .ecm-item { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border: 1px solid #8a6b3a; border-radius: 4px; background: rgba(0,0,0,.35); }
+.em-campo-modal .ecm-tirar { font-size: 12px; padding: 2px 8px; cursor: pointer; background: #7a2a1e; color: #f3e6c8; border: 1px solid #b0503c; border-radius: 3px; }
+.em-campo-modal .ecm-tirar:disabled { opacity: .45; cursor: default; }

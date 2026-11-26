@@ -1,0 +1,1628 @@
+#modalDiario {
+  align-items: center;
+  justify-content: center;
+}
+
+#modalDiario .diario-janela {
+  position: relative;
+  width: min(920px, calc(100vw - 48px));
+  height: min(675px, calc(100vh - 36px));
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  color: #2b1b0b;
+  overflow: visible;
+  font-family: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+}
+
+#modalDiario .diario-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 10px;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-titulo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#modalDiario .diario-titulo-ico {
+  font-size: 18px;
+  line-height: 1;
+}
+
+#modalDiario #diarioTitulo {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #2b1b0b;
+  text-shadow: none;
+}
+
+#modalDiario .diario-topo-dir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#modalDiario .diario-cristais {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fff7e2;
+  border: 1.5px solid #9a5a10;
+  color: #2b1b0b;
+  font-weight: 800;
+  font-size: 13.5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+#modalDiario .diario-fechar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#modalDiario .diario-abas-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px 8px;
+  background: transparent;
+  border-bottom: 1.5px solid #d5bc92;
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+#modalDiario .diario-aba-btn {
+  position: relative;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9px;
+  border: 1.5px solid #bfa173;
+  background: #efe2c4;
+  color: #5a3a28;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+#modalDiario .diario-aba-btn:hover {
+  background: #fff4d6;
+  color: #2b1b0b;
+}
+
+#modalDiario .diario-aba-btn[aria-selected="true"],
+#modalDiario .diario-aba-btn.ativa {
+  background: linear-gradient(180deg, #fae092 0%, #eab242 100%);
+  border-color: #8b5413;
+  color: #2b1b0b;
+  box-shadow: 0 2px 5px rgba(90, 58, 40, 0.16);
+}
+
+#modalDiario .diario-aba-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0;
+  border-block-end: 3px solid #7c4714;
+}
+
+#modalDiario .diario-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #9c2218;
+  color: #fff8eb;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+#modalDiario .diario-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+#modalDiario .diario-split {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.98fr);
+  gap: 14px;
+}
+
+#modalDiario .diario-painel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff7e2;
+  border: 1.5px solid #d5bc92;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+#modalDiario .diario-secao-titulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1.5px solid #e3cfab;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-secao-titulo > span {
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  color: #2b1b0b;
+}
+
+#modalDiario .diario-secao-titulo > small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b4c32;
+}
+
+#modalDiario .diario-lista-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 3px;
+}
+
+#modalDiario .diario-com-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #fbf0d3;
+  border: 1.5px solid #d6be94;
+}
+
+#modalDiario .diario-com-card.pronta {
+  background: linear-gradient(180deg, #fff5d6 0%, #fde69e 100%);
+  border-color: #b97719;
+  box-shadow: 0 2px 6px rgba(154, 90, 16, 0.14);
+}
+
+#modalDiario .diario-com-card.concluida {
+  background: #f1e5c8;
+  border-color: #ceb68c;
+  opacity: 0.76;
+}
+
+#modalDiario .diario-check {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  background: #ead9b4;
+  border: 1.5px solid #bfa173;
+  color: #7c5c3d;
+}
+
+#modalDiario .diario-check.pronto {
+  background: #fde68a;
+  border-color: #b97719;
+  color: #7c4714;
+}
+
+#modalDiario .diario-check.ok {
+  background: #dcfce7;
+  border-color: #166534;
+  color: #166534;
+}
+
+#modalDiario .diario-com-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#modalDiario .diario-com-cab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#modalDiario .diario-com-info strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #2b1b0b;
+}
+
+#modalDiario .diario-pts-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f3dfad;
+  border: 1px solid #c59648;
+  color: #7c4714;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+#modalDiario .diario-com-info small {
+  font-size: 12px;
+  color: #5a3a28;
+  line-height: 1.25;
+}
+
+#modalDiario .diario-com-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+#modalDiario .diario-com-meta > span {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #5a3a28;
+  white-space: nowrap;
+}
+
+#modalDiario .diario-com-acao {
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-prog-trilha {
+  flex: 1 1 auto;
+  height: 8px;
+  border-radius: 999px;
+  background: #e5d2ab;
+  border: 1px solid #c7aa7c;
+  overflow: hidden;
+}
+
+#modalDiario .diario-prog-barra {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b97719, #e49c24);
+  transition: width 180ms ease;
+}
+
+#modalDiario .diario-prog-barra.verde {
+  background: linear-gradient(90deg, #166534, #22c55e);
+}
+
+#modalDiario .diario-prog-barra.dourada {
+  background: linear-gradient(90deg, #b97719, #eab308);
+}
+
+#modalDiario .diario-progresso-box {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #fbf0d3;
+  border: 1.5px solid #d5bc92;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-prog-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #5a3a28;
+  margin-bottom: 8px;
+}
+
+#modalDiario .diario-prog-cab b {
+  font-size: 15px;
+  font-weight: 900;
+  color: #9a5a10;
+}
+
+#modalDiario .diario-prog-trilha-marcos {
+  position: relative;
+  padding-bottom: 22px;
+}
+
+#modalDiario .diario-pip {
+  position: absolute;
+  top: 11px;
+  transform: translateX(-50%);
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #efe2c4;
+  border: 1px solid #bfa173;
+  color: #5a3a28;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+#modalDiario .diario-pip[style*="left:100%"] {
+  transform: translateX(-100%);
+}
+
+#modalDiario .diario-pip.pronto {
+  background: #fde68a;
+  border-color: #b97719;
+  color: #7c4714;
+}
+
+#modalDiario .diario-pip.ok {
+  background: #dcfce7;
+  border-color: #166534;
+  color: #166534;
+}
+
+#modalDiario .diario-marcos-lista {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#modalDiario .diario-marco-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #fbf0d3;
+  border: 1.5px solid #d5bc92;
+}
+
+#modalDiario .diario-marco-card.pronta {
+  background: linear-gradient(180deg, #fff5d6 0%, #fde69e 100%);
+  border-color: #b97719;
+}
+
+#modalDiario .diario-marco-card.resgatado {
+  background: #f1e5c8;
+  opacity: 0.72;
+}
+
+#modalDiario .diario-marco-pts {
+  min-width: 48px;
+  padding: 3px 6px;
+  border-radius: 7px;
+  background: #efe0bd;
+  border: 1px solid #c7aa7c;
+  color: #7c4714;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+#modalDiario .diario-marco-ico {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-marco-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#modalDiario .diario-marco-info strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #2b1b0b;
+}
+
+#modalDiario .diario-marco-info small {
+  font-size: 11.5px;
+  color: #6b4c32;
+}
+
+#modalDiario .diario-btn-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1.5px solid #8b5413;
+  background: linear-gradient(180deg, #fce28b 0%, #e5a935 100%);
+  color: #2b1b0b;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(90, 58, 40, 0.18);
+  white-space: nowrap;
+}
+
+#modalDiario .diario-btn-mini:hover {
+  filter: brightness(1.04);
+}
+
+#modalDiario .diario-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #efe2c4;
+  border: 1px solid #c7aa7c;
+  color: #5a3a28;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+#modalDiario .diario-pill.ok {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #166534;
+}
+
+#modalDiario .diario-pill.pronto {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #9a5a10;
+}
+
+#modalDiario .diario-btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #7c4714;
+  background: linear-gradient(180deg, #fce28b 0%, #e5a935 100%);
+  color: #2b1b0b;
+  font-size: 13.5px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(90, 58, 40, 0.2);
+}
+
+#modalDiario .diario-btn-cta:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+#modalDiario .diario-btn-cta.concluido,
+#modalDiario .diario-btn-cta:disabled {
+  background: #e9f5ec;
+  border-color: #86efac;
+  color: #166534;
+  cursor: default;
+  box-shadow: none;
+}
+
+#modalDiario .diario-conq-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff7e2;
+  border: 1.5px solid #d5bc92;
+}
+
+#modalDiario .diario-conq-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 4px;
+  align-content: start;
+}
+
+#modalDiario .diario-conq-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fbf0d3;
+  border: 1.5px solid #d5bc92;
+}
+
+#modalDiario .diario-conq-card.pronta {
+  background: linear-gradient(180deg, #fff5d6 0%, #fde69e 100%);
+  border-color: #b97719;
+  box-shadow: 0 2px 6px rgba(154, 90, 16, 0.16);
+}
+
+#modalDiario .diario-conq-card.concluida {
+  background: #f1e5c8;
+  opacity: 0.72;
+}
+
+#modalDiario .diario-conq-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#modalDiario .diario-conq-topo strong {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #2b1b0b;
+}
+
+#modalDiario .diario-conq-premio {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f5e2b5;
+  border: 1px solid #c59648;
+  color: #9a5a10;
+  font-size: 11.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+#modalDiario .diario-conq-desc {
+  margin: 0;
+  font-size: 12px;
+  color: #5a3a28;
+  line-height: 1.25;
+}
+
+#modalDiario .diario-conq-rodape {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+#modalDiario .diario-conq-rodape .diario-com-meta {
+  flex: 1 1 auto;
+  margin-top: 0;
+}
+
+#modalDiario .diario-cal-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+#modalDiario .diario-rotacao-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff8e2 0%, #fae6ad 100%);
+  border: 1.5px solid #c59648;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-rotacao-atual {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#modalDiario .diario-rotacao-atual > img {
+  width: 34px;
+  height: 34px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 1.5px solid #7a4f2b;
+  background: #e8d6ae;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-rotacao-legenda {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#modalDiario .diario-rotacao-legenda small {
+  font-size: 11px;
+  font-weight: 800;
+  color: #7c4714;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+#modalDiario .diario-rotacao-legenda strong {
+  font-size: 13px;
+  font-weight: 900;
+  color: #2b1b0b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#modalDiario .diario-rotacao-fila {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-rot-ico {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  aspect-ratio: 1;
+  border-radius: 7px;
+  border: 1.5px solid #bfa173;
+  background: #efe2c4;
+  overflow: hidden;
+  opacity: 0.72;
+}
+
+#modalDiario .diario-rot-ico img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#modalDiario .diario-rot-ico span {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  font-size: 8.5px;
+  font-weight: 900;
+  color: #fff8e6;
+  text-shadow: 0 1px 1px #000;
+}
+
+#modalDiario .diario-rot-ico.ativo {
+  opacity: 1;
+  border-color: #9a5a10;
+  box-shadow: 0 0 0 1.5px #eab242;
+}
+
+#modalDiario .diario-rot-ico.encerrado {
+  opacity: 0.48;
+  filter: grayscale(0.5);
+}
+
+#modalDiario .diario-rotacao-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-ssr-box {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff8e2 0%, #fef0c4 100%);
+  border: 2px solid #d97706;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-ssr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+#modalDiario .diario-ssr-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 6px;
+  border-radius: 10px;
+  background: #fff7e2;
+  border: 1.5px solid #c59648;
+  color: #2b1b0b;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#modalDiario .diario-ssr-btn:hover {
+  background: #fde68a;
+  border-color: #9a5a10;
+}
+
+#modalDiario .diario-ssr-btn img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+#modalDiario .diario-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+#modalDiario .diario-dia {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  min-height: 86px;
+  padding: 6px 5px 7px;
+  border-radius: 10px;
+  background: #fff7e2;
+  border: 2px solid #d6be94;
+  color: #2b1b0b;
+  text-align: center;
+  font-family: inherit;
+}
+
+#modalDiario .diario-dia.col-7 {
+  background: linear-gradient(180deg, #fdf3d7 0%, #f7e2ae 100%);
+  border-color: #c8943a;
+}
+
+#modalDiario .diario-dia.resgatado {
+  background: #efe2c4;
+  border-color: #cbb288;
+  opacity: 0.68;
+}
+
+#modalDiario .diario-dia.col-7.resgatado {
+  background: #ecdbb3;
+  border-color: #c39a55;
+  opacity: 0.72;
+}
+
+#modalDiario .diario-dia.disponivel {
+  background: linear-gradient(180deg, #fff5cc 0%, #fde07a 100%);
+  border: 2px solid #d97706;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.36), 0 4px 12px rgba(154, 90, 16, 0.24);
+  cursor: pointer;
+  opacity: 1;
+}
+
+#modalDiario .diario-dia.disponivel:hover {
+  filter: brightness(1.03);
+}
+
+#modalDiario .diario-dia.especial-ssr {
+  background: linear-gradient(180deg, #fef2cf 0%, #f7d37e 100%);
+  border-color: #b97719;
+}
+
+#modalDiario .diario-dia.especial-ssr.disponivel {
+  background: linear-gradient(180deg, #fff6cf 0%, #fcd34d 100%);
+  border-color: #b45309;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.48), 0 5px 14px rgba(180, 83, 9, 0.32);
+}
+
+#modalDiario .dia-topo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+#modalDiario .dia-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: #5a3a28;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+#modalDiario .dia-check {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #dcfce7;
+  border: 1.5px solid #166534;
+  color: #166534;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+#modalDiario .dia-hoje-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #9a5a10;
+  color: #fff8e6;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+#modalDiario .dia-ico {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+#modalDiario .diario-dia.especial-ssr .dia-ico {
+  width: 40px;
+  height: 40px;
+}
+
+#modalDiario .dia-nome {
+  font-size: 11px;
+  font-weight: 800;
+  color: #2b1b0b;
+  line-height: 1.15;
+}
+
+#modalDiario .gema {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  object-fit: contain;
+}
+
+#modalDiario .gema-cal {
+  width: 28px;
+  height: 28px;
+}
+
+#modalDiario .diario-mat-ico {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+#modalDiario .diario-cal-bau {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(43, 27, 11, 0.28));
+}
+
+#modalDiario .diario-svg-ico {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+#modalDiario .diario-marco-ico .diario-svg-ico {
+  width: 24px;
+  height: 24px;
+}
+
+#modalDiario .diario-toast {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #2b1b0b;
+  border: 1.5px solid #e5a935;
+  color: #fff8e6;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  z-index: 30;
+  white-space: nowrap;
+}
+
+#modalDiario .diario-toast.erro {
+  background: #4a1210;
+  border-color: #f87171;
+  color: #fee2e2;
+}
+
+#modalDiario .diario-passe-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #fff5d6 0%, #f6e1aa 100%);
+  border: 1.5px solid #c59648;
+  font-size: 12.5px;
+  color: #3b2616;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-passe-strip.pronto {
+  background: linear-gradient(90deg, #fff6cc 0%, #fde07a 100%);
+  border-color: #b45309;
+}
+
+#modalDiario .diario-passe-strip.ativo {
+  background: #eef8f0;
+  border-color: #52a369;
+  color: #164e2a;
+}
+
+#modalDiario .diario-btn-mini.sec {
+  background: #f6ead0;
+  border-color: #8a6440;
+}
+
+#modalDiario .diario-passe-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2px 2px 6px;
+}
+
+#modalDiario .diario-passe-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff5d4 0%, #f5d278 100%);
+  border: 2px solid #9a5a10;
+}
+
+#modalDiario .diario-passe-hero-ico {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: #3b2616;
+  border: 2px solid #f2c14e;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-passe-hero-ico .gema {
+  width: 34px;
+  height: 34px;
+}
+
+#modalDiario .diario-passe-hero-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#modalDiario .diario-passe-hero-txt small {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #8b4b12;
+}
+
+#modalDiario .diario-passe-hero-txt h3 {
+  margin: 2px 0 4px;
+  font-size: 18px;
+  font-weight: 900;
+  color: #2b1b0b;
+}
+
+#modalDiario .diario-passe-hero-txt p {
+  margin: 0;
+  font-size: 13px;
+  color: #4a2c1a;
+}
+
+#modalDiario .diario-passe-preco {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+#modalDiario .diario-passe-preco strong {
+  font-size: 22px;
+  font-weight: 900;
+  color: #2b1b0b;
+  line-height: 1.1;
+}
+
+#modalDiario .diario-passe-preco small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b4c32;
+}
+
+#modalDiario .diario-passe-vantagens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#modalDiario .diario-passe-vantagens > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff7e2;
+  border: 1.5px solid #d5bc92;
+  text-align: center;
+}
+
+#modalDiario .diario-passe-vantagens b {
+  font-size: 15px;
+  font-weight: 900;
+  color: #9a5a10;
+}
+
+#modalDiario .diario-passe-vantagens small {
+  font-size: 12px;
+  color: #5a3a28;
+}
+
+#modalDiario .diario-passe-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff7e2;
+  border: 1.5px solid #d5bc92;
+}
+
+#modalDiario .diario-passe-status.ativo {
+  background: #eef9f1;
+  border-color: #34a853;
+}
+
+#modalDiario .diario-passe-status p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #3b2616;
+}
+
+#modalDiario .diario-passe-checkout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fbf0d3;
+  border: 1.5px solid #c59648;
+}
+
+#modalDiario .diario-passe-metodos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #4a2c1a;
+}
+
+#modalDiario .diario-metodo-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #bfa173;
+  background: #fff7e2;
+  color: #4a2c1a;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#modalDiario .diario-metodo-btn.ativo {
+  background: linear-gradient(180deg, #fae092 0%, #eab242 100%);
+  border-color: #8b5413;
+  color: #2b1b0b;
+}
+
+#modalDiario .diario-metodo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#modalDiario .diario-passe-nota {
+  font-size: 11.5px;
+  color: #6b4c32;
+}
+
+@media (max-width: 640px) {
+  #modalDiario .diario-split {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  #modalDiario .diario-conq-grid {
+    grid-template-columns: 1fr;
+  }
+  #modalDiario .diario-cal-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #modalDiario .diario-rotacao-card,
+  #modalDiario .diario-passe-strip,
+  #modalDiario .diario-passe-hero,
+  #modalDiario .diario-passe-status {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #modalDiario .diario-rotacao-acoes {
+    margin-inline-start: 0;
+  }
+  #modalDiario .diario-passe-vantagens {
+    grid-template-columns: 1fr;
+  }
+}
+
+#modalDiario .dm-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+#modalDiario .dm-cabeca {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#modalDiario .dm-cabeca h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: #2b1b0b;
+}
+
+#modalDiario .dm-cabeca p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #5a3a28;
+}
+
+#modalDiario .dm-contagem-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fbf0d3;
+  border: 1.5px solid #c59648;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #4a2c1a;
+}
+
+#modalDiario .dm-trilha-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffaf0 0%, #fbf0d3 100%);
+  border: 1.5px solid #c59648;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+#modalDiario .dm-trilha-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: #3b2616;
+}
+
+#modalDiario .dm-trilha-topo small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #7c4714;
+}
+
+#modalDiario .dm-barra-wrap {
+  position: relative;
+  padding: 4px 0 22px;
+}
+
+#modalDiario .dm-barra-trilha {
+  height: 12px;
+  border-radius: 999px;
+  background: #e8d8b5;
+  border: 1px solid #b5925d;
+  overflow: hidden;
+}
+
+#modalDiario .dm-barra-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b 0%, #eab308 55%, #34a853 100%);
+  transition: width 220ms ease;
+}
+
+#modalDiario .dm-ticks {
+  position: relative;
+  height: 0;
+}
+
+#modalDiario .dm-tick {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-85%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #efe2c4;
+  border: 1.5px solid #bfa173;
+  color: #6b4c32;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+
+#modalDiario .dm-tick.marco {
+  border-color: #9a5a10;
+  background: #fff4d6;
+  color: #7c4714;
+}
+
+#modalDiario .dm-tick.ativo {
+  background: #34a853;
+  border-color: #1f6b3a;
+  color: #ffffff;
+}
+
+#modalDiario .dm-marcos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#modalDiario .dm-marco {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff7e2;
+  border: 1.5px solid #d5bc92;
+}
+
+#modalDiario .dm-marco.pronto {
+  background: #fff4d2;
+  border-color: #c5881a;
+  box-shadow: 0 3px 10px rgba(197, 136, 26, 0.22);
+}
+
+#modalDiario .dm-marco.resgatado {
+  background: #eef9f1;
+  border-color: #73ba85;
+  opacity: 0.92;
+}
+
+#modalDiario .dm-marco.destaque:not(.resgatado) {
+  border-color: #9a5a10;
+}
+
+#modalDiario .dm-marco-req {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #efe2c4;
+  color: #5a3a28;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+#modalDiario .dm-marco.pronto .dm-marco-req {
+  background: #eab242;
+  color: #2b1b0b;
+}
+
+#modalDiario .dm-marco-premio {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+#modalDiario .dm-marco-premio .gema,
+#modalDiario .dm-marco-premio .diario-svg-ico {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  margin: 0;
+}
+
+#modalDiario .dm-marco-emoji {
+  font-size: 24px;
+  line-height: 1;
+  flex: none;
+}
+
+#modalDiario .dm-marco-premio div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#modalDiario .dm-marco-premio strong {
+  font-size: 14px;
+  font-weight: 900;
+  color: #2b1b0b;
+  line-height: 1.15;
+}
+
+#modalDiario .dm-marco-premio small {
+  font-size: 11.5px;
+  color: #5a3a28;
+  line-height: 1.25;
+}
+
+#modalDiario .dm-marco-acao {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+#modalDiario .dm-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#modalDiario .dm-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff7e2;
+  border: 1.5px solid #d5bc92;
+}
+
+#modalDiario .dm-item.concluida {
+  background: #eef9f1;
+  border-color: #73ba85;
+}
+
+#modalDiario .dm-ico {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #fbf0d3;
+  border: 1.5px solid #c59648;
+  font-size: 19px;
+  flex: none;
+}
+
+#modalDiario .dm-item.concluida .dm-ico {
+  background: #daf3e2;
+  border-color: #34a853;
+}
+
+#modalDiario .dm-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#modalDiario .dm-info-topo {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#modalDiario .dm-info-topo strong {
+  font-size: 14px;
+  font-weight: 900;
+  color: #2b1b0b;
+}
+
+#modalDiario .dm-info-topo small {
+  font-size: 12px;
+  color: #5a3a28;
+}
+
+#modalDiario .dm-prog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#modalDiario .dm-prog .diario-prog-trilha {
+  flex: 1 1 auto;
+}
+
+#modalDiario .dm-prog span {
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: #4a2c1a;
+  font-variant-numeric: tabular-nums;
+}
+
+#modalDiario .dm-acao {
+  flex: none;
+}
+
+@media (max-width: 640px) {
+  #modalDiario .dm-marcos-grid {
+    grid-template-columns: 1fr;
+  }
+  #modalDiario .dm-item {
+    flex-wrap: wrap;
+  }
+  #modalDiario .dm-acao {
+    margin-left: auto;
+  }
+}
+
+#modalDiario .dm-aviso-pendente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #fff4cc 0%, #fde28b 100%);
+  border: 1.5px solid #c5881a;
+  color: #4a2608;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+#modalDiario .dm-item.pronta {
+  background: linear-gradient(180deg, #fff7d8 0%, #fde79e 100%);
+  border-color: #b97719;
+  box-shadow: 0 2px 7px rgba(154, 90, 16, 0.16);
+}
+
+#modalDiario .dm-item.pronta .dm-ico {
+  background: #fde68a;
+  border-color: #b97719;
+}
+
+#modalDiario .dm-feedback-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(24, 14, 6, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+#modalDiario .dm-feedback-card {
+  width: min(380px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 20px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff9ea 0%, #f5e1b5 100%);
+  border: 2.5px solid #9a5a10;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 14px 32px rgba(20, 10, 4, 0.55);
+  color: #2b1b0b;
+}
+
+#modalDiario .dm-feedback-ico {
+  font-size: 36px;
+  line-height: 1;
+}
+
+#modalDiario .dm-feedback-card h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: #2b1b0b;
+}
+
+#modalDiario .dm-feedback-nome {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #7c4714;
+}
+
+#modalDiario .dm-feedback-premios {
+  list-style: none;
+  margin: 2px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+#modalDiario .dm-feedback-premios li {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #fff4d6;
+  border: 1px solid #c59648;
+  font-size: 13px;
+  font-weight: 800;
+  color: #3b2616;
+}
+
+#modalDiario .dm-feedback-card small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5a3a28;
+}
+
+#modalDiario .dm-feedback-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}

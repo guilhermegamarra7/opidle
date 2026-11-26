@@ -1,0 +1,125 @@
+#modalDiariasChefe { display: grid; place-items: center; padding: 16px; }
+#modalDiariasChefe[hidden] { display: none; }
+#modalDiariasChefe .dc-janela {
+  width: min(780px, calc(100vw - 24px)); max-height: min(720px, calc(100vh - 24px));
+  display: flex; flex-direction: column;
+}
+#modalDiariasChefe .janela-titulo { padding: 4px 8px 10px; font-size: 16px; font-weight: 800; }
+#modalDiariasChefe .dc-corpo { padding: 4px 8px 8px; overflow-y: auto; min-height: 0; }
+
+#modalDiariasChefe .dc-topo-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding-bottom: 12px; margin-bottom: 12px; border-bottom: 2px solid rgba(90, 58, 40, .25);
+}
+#modalDiariasChefe .dc-abas { display: flex; gap: 6px; }
+#modalDiariasChefe .dc-aba { padding: 6px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+#modalDiariasChefe .dc-saldos { display: flex; gap: 8px; flex-wrap: wrap; }
+#modalDiariasChefe .dc-saldos span {
+  background: rgba(255, 246, 222, .7); border: 2px solid rgba(90, 58, 40, .45); border-radius: 999px;
+  padding: 4px 12px; font-size: 12px; font-weight: 700; color: #5a3a28;
+}
+
+#modalDiariasChefe .dc-card { padding: 14px; }
+#modalDiariasChefe .dc-cab-secao { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+#modalDiariasChefe .dc-titulo { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: #3b2616 !important; font-variant: normal; letter-spacing: 0; }
+#modalDiariasChefe .dc-cab-secao .dc-titulo { margin: 0; }
+#modalDiariasChefe .dc-btn-atalho-loja { padding: 5px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+#modalDiariasChefe .dc-dica { margin: 0 0 10px; padding: 8px 12px; font-size: 12px; line-height: 1.5; }
+#modalDiariasChefe .dc-dica b { color: #a0560f !important; }
+
+#modalDiariasChefe .dc-heroi { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 4px 0; font-size: 12px; font-weight: 700; }
+#modalDiariasChefe .dc-heroi select[data-dc-heroi] {
+  background: #f6ead0; color: #3b2616; border: 2px solid #5a3a28; border-radius: 999px;
+  padding: 5px 12px; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+#modalDiariasChefe .dc-heroi select option { background: #f6ead0; color: #3b2616; }
+
+#modalDiariasChefe .dc-destaque {
+  display: flex; gap: 20px; align-items: center; margin: 10px 0 14px; padding: 16px;
+  border-radius: 12px; border: 2px solid #a0560f; background: #fbe6a6;
+}
+.dc-destaque-arte { flex: 0 0 auto; }
+.dc-destaque-arte .rv-card { width: 160px; background: transparent; }
+.dc-destaque-arte .rv-card .rv-rotulo { display: none; }
+.dc-destaque-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+#modalDiariasChefe .dc-destaque-selo {
+  align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: #fff !important; background: #b3261e; padding: 3px 10px; border-radius: 999px;
+}
+#modalDiariasChefe .dc-destaque-nome { margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #3b2616 !important; }
+#modalDiariasChefe .dc-destaque-titulo { color: #8a6a4a !important; font-size: 12px; font-weight: 600; }
+
+.dc-destaque-arte .rv-card :is(.rv-aura, .rv-faiscas, .rv-feixe, .rv-impacto) { display: none !important; }
+.dc-destaque-arte .rv-card.montado { animation: none !important; box-shadow: 0 3px 8px rgba(90, 58, 40, .35) !important; }
+.dc-destaque-arte .rv-card.montado .rv-holo { opacity: .12 !important; }
+.dc-destaque-arte .rv-card.montado .rv-foil { opacity: .08 !important; }
+
+#modalDiariasChefe .dc-difs { flex-basis: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+#modalDiariasChefe .dc-dif {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px;
+  font-size: 13px; font-weight: 800; cursor: pointer; text-align: left;
+  background: linear-gradient(180deg, #5cc27a, #2f9a54) !important; border-color: #1f6b3a !important; color: #fff !important;
+}
+#modalDiariasChefe .dc-difs .dc-dif b { color: #000 !important; }
+#modalDiariasChefe .dc-difs .dc-dif small { font-size: 11px; font-weight: 700; color: #000 !important; }
+#modalDiariasChefe .dc-dif:hover:not(:disabled) { filter: brightness(1.08); }
+#modalDiariasChefe .dc-dif:disabled {
+  background: rgba(255, 246, 222, .6) !important; border-color: rgba(90, 58, 40, .4) !important; color: #8a6a4a !important; cursor: not-allowed;
+}
+#modalDiariasChefe .dc-difs .dc-dif:disabled :is(b, small) { color: #000 !important; }
+#modalDiariasChefe .dc-difs .dc-dif:disabled { opacity: .55; }
+
+#modalDiariasChefe .dc-subtitulo { margin: 6px 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #5a3a28 !important; }
+#modalDiariasChefe .dc-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+#modalDiariasChefe .dc-lista li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; }
+#modalDiariasChefe .dc-lista li > div { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+#modalDiariasChefe .dc-lista li b { color: #3b2616 !important; font-size: 13px; }
+#modalDiariasChefe .dc-lista li small { color: #8a6a4a !important; font-size: 11px; }
+#modalDiariasChefe .dc-lista li.trancada { opacity: 1; }
+#modalDiariasChefe .dc-icone-chefe {
+  width: 38px; height: 38px; flex: 0 0 auto; border-radius: 8px; object-fit: cover;
+  border: 2px solid #5a3a28; background: #f6ead0;
+}
+#modalDiariasChefe .dc-trava { font-size: 12px; font-weight: 700; color: #8a6a4a !important; }
+#modalDiariasChefe .dc-feito { font-size: 12px; font-weight: 800; color: #1f6b3a !important; }
+#modalDiariasChefe .h-btn { padding: 5px 14px; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+#modalDiariasChefe .lj-resumo { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; padding: 8px 12px; font-size: 12px; }
+#modalDiariasChefe .lj-resumo b, #modalDiariasChefe .dc-moedas { color: #a0560f !important; font-weight: 800; }
+#modalDiariasChefe .lj-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+#modalDiariasChefe .lj-slot {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 10px; cursor: pointer;
+  background: rgba(255, 246, 222, .6); border: 2px solid rgba(90, 58, 40, .55); border-radius: 10px; color: #3b2616; font-weight: 700;
+}
+#modalDiariasChefe .lj-slot:hover:not(:disabled) { border-color: #a0560f; background: #fff4d6; }
+#modalDiariasChefe .lj-slot:disabled { opacity: .45; cursor: not-allowed; }
+#modalDiariasChefe .lj-slot-img { width: 32px; height: 32px; image-rendering: pixelated; }
+#modalDiariasChefe .dc-loja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+#modalDiariasChefe .dc-loja li { padding: 10px 12px; }
+#modalDiariasChefe .lj-item { border-left: 4px solid var(--rar) !important; }
+#modalDiariasChefe .lj-item img { width: 38px; height: 38px; border: 2px solid rgba(90, 58, 40, .45); border-radius: 8px; padding: 2px; background: #f6ead0; }
+#modalDiariasChefe .dc-graus { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+#modalDiariasChefe .dc-grau {
+  display: flex; flex-direction: column; padding: 6px 11px; font-size: 11.5px; font-weight: 800; color: var(--rar);
+  background: rgba(255, 246, 222, .6); border: 2px solid rgba(90, 58, 40, .4); border-radius: 8px; cursor: pointer;
+}
+#modalDiariasChefe .dc-grau.ativo { border-color: var(--rar); background: #fff4d6; }
+#modalDiariasChefe .dc-grau small { font-weight: 600; color: #8a6a4a !important; font-size: 10.5px; }
+#modalDiariasChefe .lj-topo { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+#modalDiariasChefe .lj-topo .dc-titulo { flex: 1; margin: 0; }
+#modalDiariasChefe .lj-itens { display: flex; flex-direction: column; gap: 7px; }
+#modalDiariasChefe .lj-item-txt > b { font-size: 13px; }
+#modalDiariasChefe .lj-item-txt small { color: #8a6a4a !important; }
+#modalDiariasChefe .dc-papel { color: #1d5f8a !important; border: 1px solid rgba(29, 95, 138, .45); border-radius: 4px; padding: 0 5px; }
+
+@media (max-width: 600px) {
+  #modalDiariasChefe .dc-destaque { flex-direction: column; text-align: center; }
+  #modalDiariasChefe .dc-destaque-info { align-items: center; }
+  #modalDiariasChefe .dc-destaque-selo { align-self: center; }
+  #modalDiariasChefe :is(.dc-difs, .dc-loja) { grid-template-columns: 1fr; }
+  #modalDiariasChefe .lj-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+#modalDiariasChefe .dc-icone-chefe.sprite { position: relative; overflow: hidden; display: block; }
+#modalDiariasChefe .dc-icone-chefe.sprite i { position: absolute; left: 50%; top: 50%; background-repeat: no-repeat; image-rendering: pixelated; }
+#modalDiariasChefe span.dc-icone-chefe { display: block; }
